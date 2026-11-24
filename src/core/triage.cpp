@@ -6,7 +6,10 @@
 #include <cstdio>
 #include <cstring>
 
-PageEntropyProfile compute_region_entropy_profile(MemorySource &source, uintptr_t base, SIZE_T size)
+PageEntropyProfile compute_region_entropy_profile(MemorySource &source, uintptr_t base, SIZE_T size,
+                                                  DWORD type, DWORD protect,
+                                                  SIZE_T full_scan_max_size,
+                                                  bool force_full_scan)
 {
     PageEntropyProfile prof;
     if (size == 0)
@@ -18,18 +21,38 @@ PageEntropyProfile compute_region_entropy_profile(MemorySource &source, uintptr_
     size_t num_pages = (size == 0) ? 0 : ((size - 1) / 4096 + 1);
     prof.total_pages = num_pages;
 
-    // Hardening: Sample up to 64 pages evenly distributed across large regions
+    // Full scan determination:
+    // For private non-executable / RW regions up to full_scan_max_size (default 16 MB = 4096 pages),
+    // skip sampling and scan every page to avoid averaging away localized encrypted/compressed blobs.
+    bool is_non_exec = (protect == 0) || !(protect & (PAGE_EXECUTE | PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY | PAGE_NOACCESS));
+    bool is_private_rw = (type == MEM_PRIVATE && is_non_exec);
+    bool skip_sampling = force_full_scan || (is_private_rw && size <= full_scan_max_size);
+
     size_t pages_to_check = num_pages;
-    if (pages_to_check > 64)
+    if (!skip_sampling && pages_to_check > 64)
     {
         pages_to_check = 64;
         prof.is_sampled = true;
+    }
+    else
+    {
+        prof.is_sampled = (pages_to_check < num_pages);
     }
 
     std::vector<uint8_t> page_buf(4096);
     double sum_entropy = 0.0;
     size_t valid_count = 0;
     double max_ent = -1.0;
+
+    size_t current_run = 0;
+    uintptr_t current_run_start = 0;
+    double current_run_sum = 0.0;
+
+    size_t max_run = 0;
+    uintptr_t best_run_start = 0;
+    SIZE_T best_run_size = 0;
+    double best_run_sum = 0.0;
+    size_t prev_page_idx = static_cast<size_t>(-1);
 
     prof.ascii_profile.reserve(pages_to_check);
 
@@ -43,6 +66,9 @@ PageEntropyProfile compute_region_entropy_profile(MemorySource &source, uintptr_
         if (to_read < 512)
         {
             prof.ascii_profile.push_back('?');
+            current_run = 0;
+            current_run_sum = 0.0;
+            prev_page_idx = page_idx;
             continue;
         }
 
@@ -50,6 +76,9 @@ PageEntropyProfile compute_region_entropy_profile(MemorySource &source, uintptr_
         if (read_len < 512)
         {
             prof.ascii_profile.push_back('?');
+            current_run = 0;
+            current_run_sum = 0.0;
+            prev_page_idx = page_idx;
             continue;
         }
 
@@ -72,6 +101,37 @@ PageEntropyProfile compute_region_entropy_profile(MemorySource &source, uintptr_
             prof.ascii_profile.push_back('=');
         else
             prof.ascii_profile.push_back('#');
+
+        // Contiguous high-entropy blob tracking (consecutive pages with Shannon entropy >= 7.50)
+        bool is_consecutive = (k > 0 && page_idx == prev_page_idx + 1);
+        if (h >= 7.50)
+        {
+            if (current_run > 0 && is_consecutive)
+            {
+                current_run++;
+                current_run_sum += h;
+            }
+            else
+            {
+                current_run = 1;
+                current_run_start = page_addr;
+                current_run_sum = h;
+            }
+
+            if (current_run > max_run)
+            {
+                max_run = current_run;
+                best_run_start = current_run_start;
+                best_run_size = current_run * 4096;
+                best_run_sum = current_run_sum;
+            }
+        }
+        else
+        {
+            current_run = 0;
+            current_run_sum = 0.0;
+        }
+        prev_page_idx = page_idx;
     }
 
     prof.valid_pages = valid_count;
@@ -86,6 +146,11 @@ PageEntropyProfile compute_region_entropy_profile(MemorySource &source, uintptr_
         prof.max_entropy = -1.0;
         prof.ascii_profile = "n/a";
     }
+
+    prof.max_consecutive_high_entropy_pages = max_run;
+    prof.high_entropy_blob_addr = best_run_start;
+    prof.high_entropy_blob_size = best_run_size;
+    prof.high_entropy_blob_avg = (max_run > 0) ? (best_run_sum / static_cast<double>(max_run)) : 0.0;
 
     return prof;
 }
@@ -131,18 +196,24 @@ TriageReport run_source_triage(std::shared_ptr<MemorySource> source,
             RegionInfo &reg = regions[i];
 
             // 1. Calculate Shannon entropy profile (page-wise & region aggregation)
-            PageEntropyProfile ent_prof = compute_region_entropy_profile(*source, reg.base, reg.size);
+            PageEntropyProfile ent_prof = compute_region_entropy_profile(*source, reg.base, reg.size, reg.type, reg.protect);
             reg.avg_entropy = ent_prof.avg_entropy;
             reg.max_entropy = ent_prof.max_entropy;
             reg.entropy_ascii_profile = ent_prof.ascii_profile;
             reg.entropy_sampled = ent_prof.is_sampled;
             reg.entropy = (ent_prof.avg_entropy > 0.0) ? ent_prof.avg_entropy : 0.0;
+            reg.max_consecutive_high_entropy_pages = ent_prof.max_consecutive_high_entropy_pages;
+            reg.high_entropy_blob_addr = ent_prof.high_entropy_blob_addr;
+            reg.high_entropy_blob_size = ent_prof.high_entropy_blob_size;
 
             RegionEntropyJson rej;
             rej.base = reg.base;
             rej.avg_entropy = ent_prof.avg_entropy;
             rej.max_entropy = ent_prof.max_entropy;
             rej.ascii_profile = ent_prof.ascii_profile;
+            rej.max_consecutive_high_entropy_pages = ent_prof.max_consecutive_high_entropy_pages;
+            rej.high_entropy_blob_addr = ent_prof.high_entropy_blob_addr;
+            rej.high_entropy_blob_size = ent_prof.high_entropy_blob_size;
             report.entropy_profiles.push_back(rej);
 
             // Check for injected PE header in MEM_PRIVATE regions
@@ -174,7 +245,7 @@ TriageReport run_source_triage(std::shared_ptr<MemorySource> source,
                 }
             }
 
-            // Calculate additive triage severity score
+            // Calculate additive triage severity score and confidence
             TriageFinding finding;
             finding.region_index = i;
             finding.base = reg.base;
@@ -184,6 +255,7 @@ TriageReport run_source_triage(std::shared_ptr<MemorySource> source,
             finding.protect = reg.protect;
             finding.alloc_protect = reg.alloc_protect;
             finding.severity_score = 0;
+            finding.confidence_score = 0;
 
             bool is_exec = (reg.protect & (PAGE_EXECUTE | PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY)) != 0;
 
@@ -193,6 +265,14 @@ TriageReport run_source_triage(std::shared_ptr<MemorySource> source,
                 finding.flags.push_back("INJECTED_PE");
                 finding.reasons.push_back("Injected PE/Reflective DLL header in private memory (+" +
                                           std::to_string(WEIGHT_INJECTED_PE) + ")");
+                TriageEvidenceItem ev;
+                ev.rule_name = "INJECTED_PE";
+                ev.observation_type = EvidenceObservationType::DirectObservation;
+                ev.severity_points = WEIGHT_INJECTED_PE;
+                ev.confidence_points = 90;
+                ev.description = "Direct byte match: MZ / PE header signatures identified inside private memory allocation";
+                finding.evidence_items.push_back(ev);
+                finding.confidence_score = (std::max)(finding.confidence_score, 90);
             }
             if (reg.is_unlinked_image)
             {
@@ -200,6 +280,14 @@ TriageReport run_source_triage(std::shared_ptr<MemorySource> source,
                 finding.flags.push_back("UNLINKED_MODULE");
                 finding.reasons.push_back("Image allocation unlinked from PEB loader list (+" +
                                           std::to_string(WEIGHT_UNLINKED_MODULE) + ")");
+                TriageEvidenceItem ev;
+                ev.rule_name = "UNLINKED_MODULE";
+                ev.observation_type = EvidenceObservationType::DirectObservation;
+                ev.severity_points = WEIGHT_UNLINKED_MODULE;
+                ev.confidence_points = 80;
+                ev.description = "Direct kernel query: MEM_IMAGE base not present in PEB InLoadOrderModuleList";
+                finding.evidence_items.push_back(ev);
+                finding.confidence_score = (std::max)(finding.confidence_score, 80);
             }
             if (reg.private_rwx)
             {
@@ -207,6 +295,14 @@ TriageReport run_source_triage(std::shared_ptr<MemorySource> source,
                 finding.flags.push_back("PRIVATE_RWX");
                 finding.reasons.push_back("Private memory with RWX/RXC protection (+" +
                                           std::to_string(WEIGHT_PRIVATE_RWX) + ")");
+                TriageEvidenceItem ev;
+                ev.rule_name = "PRIVATE_RWX";
+                ev.observation_type = EvidenceObservationType::Heuristic;
+                ev.severity_points = WEIGHT_PRIVATE_RWX;
+                ev.confidence_points = 50;
+                ev.description = "Heuristic: Private allocation holds simultaneous writable and executable rights";
+                finding.evidence_items.push_back(ev);
+                finding.confidence_score = (std::max)(finding.confidence_score, 50);
             }
             if (reg.write_then_flip)
             {
@@ -214,6 +310,14 @@ TriageReport run_source_triage(std::shared_ptr<MemorySource> source,
                 finding.flags.push_back("WRITE_THEN_FLIP");
                 finding.reasons.push_back("Write-then-flip: allocated writable, currently executable (+" +
                                           std::to_string(WEIGHT_WRITE_THEN_FLIP) + ")");
+                TriageEvidenceItem ev;
+                ev.rule_name = "WRITE_THEN_FLIP";
+                ev.observation_type = EvidenceObservationType::Heuristic;
+                ev.severity_points = WEIGHT_WRITE_THEN_FLIP;
+                ev.confidence_points = 55;
+                ev.description = "Heuristic: AllocationProtect indicates memory was prepared writable and subsequently flipped to executable";
+                finding.evidence_items.push_back(ev);
+                finding.confidence_score = (std::max)(finding.confidence_score, 55);
             }
             if (reg.is_unbacked_exec)
             {
@@ -221,6 +325,18 @@ TriageReport run_source_triage(std::shared_ptr<MemorySource> source,
                 finding.flags.push_back("UNBACKED_EXEC");
                 finding.reasons.push_back("Executable memory not backed by a disk image (+" +
                                           std::to_string(WEIGHT_UNBACKED_EXEC) + ")");
+                TriageEvidenceItem ev;
+                ev.rule_name = "UNBACKED_EXEC";
+                ev.observation_type = (reg.private_rwx || reg.write_then_flip) ?
+                                      EvidenceObservationType::CorrelatedContext :
+                                      EvidenceObservationType::Heuristic;
+                ev.severity_points = WEIGHT_UNBACKED_EXEC;
+                ev.confidence_points = 35;
+                ev.description = (reg.private_rwx || reg.write_then_flip) ?
+                                 "Correlated context: Unbacked executable property co-occurs with private memory flags" :
+                                 "Heuristic: Execution capability present without backing image file";
+                finding.evidence_items.push_back(ev);
+                finding.confidence_score = (std::max)(finding.confidence_score, 35);
             }
             if (reg.behavior_unpack_detected)
             {
@@ -228,6 +344,14 @@ TriageReport run_source_triage(std::shared_ptr<MemorySource> source,
                 finding.flags.push_back("BEHAVIOR_UNPACK");
                 finding.reasons.push_back("Unpack detected: memory flipped to executable with byte changes / entropy shift (+" +
                                           std::to_string(WEIGHT_BEHAVIOR_UNPACK) + ")");
+                TriageEvidenceItem ev;
+                ev.rule_name = "BEHAVIOR_UNPACK";
+                ev.observation_type = EvidenceObservationType::DirectObservation;
+                ev.severity_points = WEIGHT_BEHAVIOR_UNPACK;
+                ev.confidence_points = 90;
+                ev.description = "Direct observation: Time-series transition from non-executable to executable with simultaneous payload alteration";
+                finding.evidence_items.push_back(ev);
+                finding.confidence_score = (std::max)(finding.confidence_score, 90);
             }
             if (reg.sleep_obfuscation_detected)
             {
@@ -235,9 +359,17 @@ TriageReport run_source_triage(std::shared_ptr<MemorySource> source,
                 finding.flags.push_back("SLEEP_OBFUSCATION");
                 finding.reasons.push_back("Sleep obfuscation detected: oscillating between dormant encrypted and active executable (+" +
                                           std::to_string(WEIGHT_SLEEP_OBFUSCATION) + ")");
+                TriageEvidenceItem ev;
+                ev.rule_name = "SLEEP_OBFUSCATION";
+                ev.observation_type = EvidenceObservationType::DirectObservation;
+                ev.severity_points = WEIGHT_SLEEP_OBFUSCATION;
+                ev.confidence_points = 95;
+                ev.description = "Direct observation: Periodic oscillation between dormant encrypted/inaccessible state and active executable state";
+                finding.evidence_items.push_back(ev);
+                finding.confidence_score = (std::max)(finding.confidence_score, 95);
             }
 
-            // New Static Triage Rule: HIGH_ENTROPY_EXEC (executable region/page with entropy >= 7.2)
+            // Static Triage Rule: HIGH_ENTROPY_EXEC (executable region/page with entropy >= 7.2)
             if (is_exec && (ent_prof.max_entropy >= 7.2 || ent_prof.avg_entropy >= 7.2))
             {
                 finding.severity_score += WEIGHT_HIGH_ENTROPY_EXEC;
@@ -247,26 +379,100 @@ TriageReport run_source_triage(std::shared_ptr<MemorySource> source,
                 finding.reasons.push_back(std::string("Executable region with high Shannon entropy (") + ent_buf +
                                           " >= 7.20, possible packed/encrypted code) (+" +
                                           std::to_string(WEIGHT_HIGH_ENTROPY_EXEC) + ")");
+                TriageEvidenceItem ev;
+                ev.rule_name = "HIGH_ENTROPY_EXEC";
+                ev.observation_type = EvidenceObservationType::Heuristic;
+                ev.severity_points = WEIGHT_HIGH_ENTROPY_EXEC;
+                ev.confidence_points = 65;
+                ev.description = "Statistical heuristic: Shannon entropy in executable range exceeds 7.20 (entropy is a hint, not proof of malice)";
+                finding.evidence_items.push_back(ev);
+                finding.confidence_score = (std::max)(finding.confidence_score, 65);
             }
 
-            // New Static Triage Rule: HIGH_ENTROPY_PRIVATE (MEM_PRIVATE non-exec region >= 7.4 over at least 16 KB)
-            // Note: Does NOT flag MEM_IMAGE data sections by entropy alone (compressed resources are normal)
-            if (reg.type == MEM_PRIVATE && !is_exec && reg.size >= 16384 && ent_prof.avg_entropy >= 7.4)
+            // Static Triage Rule: HIGH_ENTROPY_PRIVATE
+            // Triggers on:
+            // 1) Whole region >= 16KB with avg entropy >= 7.40, OR
+            // 2) Contiguous blob: >= 4 consecutive pages (>= 16KB) with entropy >= 7.50
+            bool whole_region_high_ent = (reg.type == MEM_PRIVATE && !is_exec && reg.size >= 16384 && ent_prof.avg_entropy >= 7.4);
+            bool contiguous_blob_high_ent = (reg.type == MEM_PRIVATE && !is_exec && ent_prof.max_consecutive_high_entropy_pages >= 4);
+
+            if (whole_region_high_ent || contiguous_blob_high_ent)
             {
                 finding.severity_score += WEIGHT_HIGH_ENTROPY_PRIVATE;
                 finding.flags.push_back("HIGH_ENTROPY_PRIVATE");
-                char ent_buf[32];
-                std::snprintf(ent_buf, sizeof(ent_buf), "avg %.2f", ent_prof.avg_entropy);
-                finding.reasons.push_back(std::string("Private non-executable buffer >= 16KB with high Shannon entropy (") +
-                                          ent_buf + " >= 7.40, possible encrypted payload or blob) (+" +
-                                          std::to_string(WEIGHT_HIGH_ENTROPY_PRIVATE) + ")");
+
+                if (whole_region_high_ent)
+                {
+                    char ent_buf[32];
+                    std::snprintf(ent_buf, sizeof(ent_buf), "avg %.2f", ent_prof.avg_entropy);
+                    finding.reasons.push_back(std::string("Private non-executable buffer >= 16KB with high Shannon entropy (") +
+                                              ent_buf + " >= 7.40, possible encrypted payload or blob) (+" +
+                                              std::to_string(WEIGHT_HIGH_ENTROPY_PRIVATE) + ")");
+                    TriageEvidenceItem ev;
+                    ev.rule_name = "HIGH_ENTROPY_PRIVATE";
+                    ev.observation_type = EvidenceObservationType::Heuristic;
+                    ev.severity_points = WEIGHT_HIGH_ENTROPY_PRIVATE;
+                    ev.confidence_points = 50;
+                    ev.description = "Statistical heuristic: Dense non-executable private data buffer exhibiting high entropy";
+                    finding.evidence_items.push_back(ev);
+                    finding.confidence_score = (std::max)(finding.confidence_score, 50);
+                }
+                else
+                {
+                    char ent_buf[64];
+                    std::snprintf(ent_buf, sizeof(ent_buf), "avg %.2f", ent_prof.high_entropy_blob_avg);
+                    finding.reasons.push_back("Private non-executable buffer contains contiguous high-entropy blob (" +
+                                              std::to_string(ent_prof.max_consecutive_high_entropy_pages) + " pages, ~" +
+                                              std::to_string(ent_prof.high_entropy_blob_size / 1024) + " KB at 0x" +
+                                              to_hex_string(ent_prof.high_entropy_blob_addr) + " with " + ent_buf +
+                                              " >= 7.50, possible embedded encrypted payload) (+" +
+                                              std::to_string(WEIGHT_HIGH_ENTROPY_PRIVATE) + ")");
+                    TriageEvidenceItem ev;
+                    ev.rule_name = "HIGH_ENTROPY_PRIVATE";
+                    ev.observation_type = EvidenceObservationType::Heuristic;
+                    ev.severity_points = WEIGHT_HIGH_ENTROPY_PRIVATE;
+                    ev.confidence_points = 60;
+                    ev.description = "Statistical heuristic: Contiguous run of " +
+                                     std::to_string(ent_prof.max_consecutive_high_entropy_pages) +
+                                     " high-entropy pages (>= 7.50) detected within private non-executable region";
+                    finding.evidence_items.push_back(ev);
+                    finding.confidence_score = (std::max)(finding.confidence_score, 60);
+                }
             }
 
+            // Identify benign runtime JIT profile:
+            // Unbacked executable without injected PE headers, unlinked images, or behavior shifts
+            if (reg.is_unbacked_exec && !reg.is_pe_in_private && !reg.is_unlinked_image &&
+                !reg.behavior_unpack_detected && !reg.sleep_obfuscation_detected &&
+                ent_prof.max_entropy < 7.2)
+            {
+                finding.is_likely_jit = true;
+                // If only unbacked executable / private RWX is present without malicious signatures,
+                // note benign runtime JIT context and cap confidence
+                if (finding.confidence_score > CONF_MIN_MEDIUM)
+                {
+                    finding.confidence_score = CONF_MIN_MEDIUM;
+                }
+                finding.reasons.push_back("Contextual note: Allocation exhibits pattern typical of runtime JIT engines (.NET/CLR, JVM, V8); confidence adjusted");
+            }
+
+            // Severity Labeling
             if (finding.severity_score >= SEV_MIN_CRITICAL) finding.severity_label = "CRIT";
             else if (finding.severity_score >= SEV_MIN_HIGH) finding.severity_label = "HIGH";
             else if (finding.severity_score >= SEV_MIN_MEDIUM) finding.severity_label = "MED";
             else if (finding.severity_score >= SEV_MIN_LOW) finding.severity_label = "LOW";
-            else finding.severity_label = "CLEAN";
+            else
+            {
+                finding.severity_label = "CLEAN";
+                finding.reasons.push_back("No suspicious indicators detected (absence of findings does not guarantee process is clean).");
+            }
+
+            // Confidence Labeling
+            if (finding.confidence_score >= CONF_MIN_CONFIRMED) finding.confidence_label = "CONFIRMED";
+            else if (finding.confidence_score >= CONF_MIN_HIGH) finding.confidence_label = "HIGH";
+            else if (finding.confidence_score >= CONF_MIN_MEDIUM) finding.confidence_label = "MED";
+            else if (finding.confidence_score >= CONF_MIN_LOW) finding.confidence_label = "LOW";
+            else finding.confidence_label = "INFORMATIONAL";
 
             report.findings.push_back(finding);
 
@@ -304,18 +510,24 @@ TriageReport run_source_triage(std::shared_ptr<MemorySource> source,
             RegionInfo &reg = regions[i];
 
             // 1. Calculate Shannon entropy profile (page-wise & region aggregation)
-            PageEntropyProfile ent_prof = compute_region_entropy_profile(*source, reg.base, reg.size);
+            PageEntropyProfile ent_prof = compute_region_entropy_profile(*source, reg.base, reg.size, reg.type, reg.protect);
             reg.avg_entropy = ent_prof.avg_entropy;
             reg.max_entropy = ent_prof.max_entropy;
             reg.entropy_ascii_profile = ent_prof.ascii_profile;
             reg.entropy_sampled = ent_prof.is_sampled;
             reg.entropy = (ent_prof.avg_entropy > 0.0) ? ent_prof.avg_entropy : 0.0;
+            reg.max_consecutive_high_entropy_pages = ent_prof.max_consecutive_high_entropy_pages;
+            reg.high_entropy_blob_addr = ent_prof.high_entropy_blob_addr;
+            reg.high_entropy_blob_size = ent_prof.high_entropy_blob_size;
 
             RegionEntropyJson rej;
             rej.base = reg.base;
             rej.avg_entropy = ent_prof.avg_entropy;
             rej.max_entropy = ent_prof.max_entropy;
             rej.ascii_profile = ent_prof.ascii_profile;
+            rej.max_consecutive_high_entropy_pages = ent_prof.max_consecutive_high_entropy_pages;
+            rej.high_entropy_blob_addr = ent_prof.high_entropy_blob_addr;
+            rej.high_entropy_blob_size = ent_prof.high_entropy_blob_size;
             report.entropy_profiles.push_back(rej);
 
             TriageFinding finding;
@@ -378,11 +590,23 @@ TriageReport run_source_triage(std::shared_ptr<MemorySource> source,
                                           std::to_string(WEIGHT_STATIC_NONTRIVIAL_OVERLAY) + ")");
             }
 
+            // Severity & Confidence Labeling
             if (finding.severity_score >= SEV_MIN_CRITICAL) finding.severity_label = "CRIT";
             else if (finding.severity_score >= SEV_MIN_HIGH) finding.severity_label = "HIGH";
             else if (finding.severity_score >= SEV_MIN_MEDIUM) finding.severity_label = "MED";
             else if (finding.severity_score >= SEV_MIN_LOW) finding.severity_label = "LOW";
-            else finding.severity_label = "CLEAN";
+            else
+            {
+                finding.severity_label = "CLEAN";
+                finding.reasons.push_back("No suspicious static indicators detected in section.");
+            }
+
+            finding.confidence_score = (std::min)(100, finding.severity_score);
+            if (finding.confidence_score >= CONF_MIN_CONFIRMED) finding.confidence_label = "CONFIRMED";
+            else if (finding.confidence_score >= CONF_MIN_HIGH) finding.confidence_label = "HIGH";
+            else if (finding.confidence_score >= CONF_MIN_MEDIUM) finding.confidence_label = "MED";
+            else if (finding.confidence_score >= CONF_MIN_LOW) finding.confidence_label = "LOW";
+            else finding.confidence_label = "INFORMATIONAL";
 
             report.findings.push_back(finding);
 
@@ -417,18 +641,24 @@ TriageReport run_source_triage(std::shared_ptr<MemorySource> source,
             RegionInfo &reg = regions[i];
 
             // Calculate Shannon entropy profile
-            PageEntropyProfile ent_prof = compute_region_entropy_profile(*source, reg.base, reg.size);
+            PageEntropyProfile ent_prof = compute_region_entropy_profile(*source, reg.base, reg.size, reg.type, reg.protect);
             reg.avg_entropy = ent_prof.avg_entropy;
             reg.max_entropy = ent_prof.max_entropy;
             reg.entropy_ascii_profile = ent_prof.ascii_profile;
             reg.entropy_sampled = ent_prof.is_sampled;
             reg.entropy = (ent_prof.avg_entropy > 0.0) ? ent_prof.avg_entropy : 0.0;
+            reg.max_consecutive_high_entropy_pages = ent_prof.max_consecutive_high_entropy_pages;
+            reg.high_entropy_blob_addr = ent_prof.high_entropy_blob_addr;
+            reg.high_entropy_blob_size = ent_prof.high_entropy_blob_size;
 
             RegionEntropyJson rej;
             rej.base = reg.base;
             rej.avg_entropy = ent_prof.avg_entropy;
             rej.max_entropy = ent_prof.max_entropy;
             rej.ascii_profile = ent_prof.ascii_profile;
+            rej.max_consecutive_high_entropy_pages = ent_prof.max_consecutive_high_entropy_pages;
+            rej.high_entropy_blob_addr = ent_prof.high_entropy_blob_addr;
+            rej.high_entropy_blob_size = ent_prof.high_entropy_blob_size;
             report.entropy_profiles.push_back(rej);
 
             TriageFinding finding;
@@ -440,7 +670,10 @@ TriageReport run_source_triage(std::shared_ptr<MemorySource> source,
             finding.protect = reg.protect;
             finding.alloc_protect = reg.alloc_protect;
             finding.severity_score = 0;
+            finding.confidence_score = 0;
             finding.severity_label = "CLEAN";
+            finding.confidence_label = "INFORMATIONAL";
+            finding.reasons.push_back("Raw file dump: dynamic execution rules unevaluated; no findings does not prove file is clean.");
             report.findings.push_back(finding);
         }
     }

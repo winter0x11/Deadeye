@@ -109,7 +109,7 @@ function Build-MinGW {
         if (Test-Path $testTargetSrc) {
             $testExe = Join-Path $buildDir "test_target.exe"
             Write-Host "  -> Compiling test target ($testExe)..." -ForegroundColor DarkGray
-            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag $testTargetSrc -o $testExe
+            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -static -static-libgcc -static-libstdc++ $testTargetSrc -o $testExe
             if ($LASTEXITCODE -ne 0) {
                 throw "MinGW test_target compilation failed with exit code $LASTEXITCODE"
             }
@@ -123,7 +123,7 @@ function Build-MinGW {
         if (Test-Path $testTimelineSrc) {
             $testTimelineExe = Join-Path $buildDir "test_timeline.exe"
             Write-Host "  -> Compiling and running test_timeline..." -ForegroundColor DarkGray
-            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -Isrc $testTimelineSrc (Join-Path $repoRoot "src\core\timeline.cpp") (Join-Path $repoRoot "src\core\util.cpp") -o $testTimelineExe
+            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -static -static-libgcc -static-libstdc++ -Isrc $testTimelineSrc (Join-Path $repoRoot "src\core\timeline.cpp") (Join-Path $repoRoot "src\core\util.cpp") -o $testTimelineExe
             if ($LASTEXITCODE -ne 0) { throw "MinGW test_timeline compilation failed" }
             & $testTimelineExe
             if ($LASTEXITCODE -ne 0) { throw "test_timeline failed execution" }
@@ -132,7 +132,7 @@ function Build-MinGW {
         if (Test-Path $testDiffSrc) {
             $testDiffExe = Join-Path $buildDir "test_diff.exe"
             Write-Host "  -> Compiling and running test_diff..." -ForegroundColor DarkGray
-            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -Isrc $testDiffSrc (Join-Path $repoRoot "src\core\snapshot.cpp") (Join-Path $repoRoot "src\core\util.cpp") (Join-Path $repoRoot "src\core\memsource.cpp") (Join-Path $repoRoot "src\core\pattern.cpp") -o $testDiffExe
+            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -static -static-libgcc -static-libstdc++ -Isrc $testDiffSrc (Join-Path $repoRoot "src\core\snapshot.cpp") (Join-Path $repoRoot "src\core\util.cpp") (Join-Path $repoRoot "src\core\memsource.cpp") (Join-Path $repoRoot "src\core\pattern.cpp") -o $testDiffExe
             if ($LASTEXITCODE -ne 0) { throw "MinGW test_diff compilation failed" }
             & $testDiffExe
             if ($LASTEXITCODE -ne 0) { throw "test_diff failed execution" }
@@ -141,7 +141,7 @@ function Build-MinGW {
         if (Test-Path $testPatternSrc) {
             $testPatternExe = Join-Path $buildDir "test_pattern.exe"
             Write-Host "  -> Compiling and running test_pattern..." -ForegroundColor DarkGray
-            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -Isrc $testPatternSrc (Join-Path $repoRoot "src\core\pattern.cpp") (Join-Path $repoRoot "src\core\util.cpp") (Join-Path $repoRoot "src\core\memsource.cpp") (Join-Path $repoRoot "src\core\snapshot.cpp") -o $testPatternExe
+            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -static -static-libgcc -static-libstdc++ -Isrc $testPatternSrc (Join-Path $repoRoot "src\core\pattern.cpp") (Join-Path $repoRoot "src\core\util.cpp") (Join-Path $repoRoot "src\core\memsource.cpp") (Join-Path $repoRoot "src\core\snapshot.cpp") -o $testPatternExe
             if ($LASTEXITCODE -ne 0) { throw "MinGW test_pattern compilation failed" }
             & $testPatternExe
             if ($LASTEXITCODE -ne 0) { throw "test_pattern failed execution" }
@@ -151,10 +151,20 @@ function Build-MinGW {
         if (Test-Path $testPeIntegritySrc) {
             $testPeIntegrityExe = Join-Path $buildDir "test_pe_integrity.exe"
             Write-Host "  -> Compiling and running test_pe_integrity..." -ForegroundColor DarkGray
-            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -Isrc $testPeIntegritySrc (Join-Path $repoRoot "src\core\pe_integrity.cpp") (Join-Path $repoRoot "src\core\live_source.cpp") (Join-Path $repoRoot "src\core\util.cpp") (Join-Path $repoRoot "src\core\timeline.cpp") -ladvapi32 -o $testPeIntegrityExe
+            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -static -static-libgcc -static-libstdc++ -Isrc $testPeIntegritySrc (Join-Path $repoRoot "src\core\pe_integrity.cpp") (Join-Path $repoRoot "src\core\live_source.cpp") (Join-Path $repoRoot "src\core\util.cpp") (Join-Path $repoRoot "src\core\timeline.cpp") -ladvapi32 -o $testPeIntegrityExe
             if ($LASTEXITCODE -ne 0) { throw "MinGW test_pe_integrity compilation failed" }
             & $testPeIntegrityExe
             if ($LASTEXITCODE -ne 0) { throw "test_pe_integrity failed execution" }
+        }
+
+        $testReliabilitySrc = Join-Path $repoRoot "tests\test_reliability.cpp"
+        if (Test-Path $testReliabilitySrc) {
+            $testReliabilityExe = Join-Path $buildDir "test_reliability.exe"
+            Write-Host "  -> Compiling and running test_reliability..." -ForegroundColor DarkGray
+            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -static -static-libgcc -static-libstdc++ -Isrc $testReliabilitySrc (Join-Path $repoRoot "src\core\snapshot.cpp") (Join-Path $repoRoot "src\core\triage.cpp") (Join-Path $repoRoot "src\core\behavior.cpp") (Join-Path $repoRoot "src\core\pe_integrity.cpp") (Join-Path $repoRoot "src\core\live_source.cpp") (Join-Path $repoRoot "src\core\util.cpp") (Join-Path $repoRoot "src\core\timeline.cpp") (Join-Path $repoRoot "src\core\memsource.cpp") (Join-Path $repoRoot "src\core\pattern.cpp") -ladvapi32 -luser32 -o $testReliabilityExe
+            if ($LASTEXITCODE -ne 0) { throw "MinGW test_reliability compilation failed" }
+            & $testReliabilityExe
+            if ($LASTEXITCODE -ne 0) { throw "test_reliability failed execution" }
         }
     }
 

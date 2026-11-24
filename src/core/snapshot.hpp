@@ -20,6 +20,12 @@ namespace core {
 inline constexpr uint32_t SNAPSHOT_MAGIC = 0x50414E53; // "SNAP" in LE
 inline constexpr uint32_t SNAPSHOT_FORMAT_VERSION = 1;
 
+// Snapshot parsing safety limits to guard against malformed files / DoS
+inline constexpr uint32_t SNAPSHOT_MAX_METADATA_LEN = 16 * 1024 * 1024;     // 16 MB max JSON metadata
+inline constexpr uint32_t SNAPSHOT_MAX_REGION_COUNT = 100000;               // 100,000 regions max
+inline constexpr uint64_t SNAPSHOT_MAX_PAYLOAD_BYTES = 16ULL * 1024 * 1024 * 1024; // 16 GB total payload cap
+inline constexpr uint64_t SNAPSHOT_MAX_SINGLE_REGION_ALLOC = 2ULL * 1024 * 1024 * 1024; // 2 GB single allocation cap
+
 enum class SnapshotCaptureStatus : uint8_t
 {
     Complete = 0,

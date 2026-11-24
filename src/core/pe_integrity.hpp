@@ -78,7 +78,11 @@ struct PeIntegrityDifference
     bool is_hook_candidate = false;
     uintptr_t hook_target_address = 0;
     std::string hook_target_module;
+    std::string hook_target_mem_type;
     std::string hook_instruction_desc;
+    bool is_external_redirection = false;
+    bool is_unresolved_indirect = false;
+    bool is_legitimate_hotpatch = false;
 
     std::string nearest_export_name;
     int32_t export_offset = 0;

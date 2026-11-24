@@ -17,7 +17,7 @@ inline constexpr int WEIGHT_SLEEP_OBFUSCATION = 65; // Protection/entropy oscill
 
 // Memory Behavior Analysis: Phase 2 Weights
 inline constexpr int WEIGHT_HIGH_ENTROPY_EXEC = 35;     // Executable region (or page) with entropy >= 7.2
-inline constexpr int WEIGHT_HIGH_ENTROPY_PRIVATE = 20;  // MEM_PRIVATE non-executable region >= 7.4 over at least 16 KB
+inline constexpr int WEIGHT_HIGH_ENTROPY_PRIVATE = 20;  // MEM_PRIVATE non-executable region >= 7.4 over >= 16 KB or contiguous blob >= 4 pages >= 7.5
 
 // Behavior Tracker Detections
 inline constexpr int WEIGHT_SLEEP_MASK_SUSPECT = 40;    // Oscillates between low/high entropy and/or exec <-> non-exec/NOACCESS >= 3 cycles
@@ -35,3 +35,9 @@ inline constexpr int SEV_MIN_CRITICAL = 80;
 inline constexpr int SEV_MIN_HIGH = 50;
 inline constexpr int SEV_MIN_MEDIUM = 25;
 inline constexpr int SEV_MIN_LOW = 10;
+
+// Detection Confidence Thresholds (0 - 100)
+inline constexpr int CONF_MIN_CONFIRMED = 85; // Directly observed PE headers, active kernel transitions
+inline constexpr int CONF_MIN_HIGH = 70;      // Multiple converging heuristic and behavioral indicators
+inline constexpr int CONF_MIN_MEDIUM = 40;    // Single heuristic indicator or unbacked executable without headers
+inline constexpr int CONF_MIN_LOW = 15;       // Weak or context-dependent indicator (e.g. benign JIT possibility)

@@ -49,6 +49,7 @@ TARGET_TEST_TIMELINE = $(BIN_DIR)/test_timeline.exe
 TARGET_TEST_DIFF = $(BIN_DIR)/test_diff.exe
 TARGET_TEST_PATTERN = $(BIN_DIR)/test_pattern.exe
 TARGET_TEST_PE_INTEGRITY = $(BIN_DIR)/test_pe_integrity.exe
+TARGET_TEST_RELIABILITY = $(BIN_DIR)/test_reliability.exe
 
 # Platform directory management
 ifeq ($(OS),Windows_NT)
@@ -76,7 +77,7 @@ $(TARGET_DEADEYE): $(SRC_DEADEYE) $(RES_OBJ) | dirs
 $(TARGET_TEST_TARGET): tests/test_target.cpp | dirs
 	$(CXX) $(CXXFLAGS) $(INCLUDES) tests/test_target.cpp -o $@ $(LDFLAGS) $(LIBS_BASE)
 
-tests: dirs $(TARGET_TEST_TIMELINE) $(TARGET_TEST_DIFF) $(TARGET_TEST_PATTERN) $(TARGET_TEST_PE_INTEGRITY)
+tests: dirs $(TARGET_TEST_TIMELINE) $(TARGET_TEST_DIFF) $(TARGET_TEST_PATTERN) $(TARGET_TEST_PE_INTEGRITY) $(TARGET_TEST_RELIABILITY)
 
 $(TARGET_TEST_TIMELINE): tests/test_timeline.cpp src/core/timeline.cpp src/core/util.cpp | dirs
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@ $(LDFLAGS) $(LIBS_BASE)
@@ -90,6 +91,9 @@ $(TARGET_TEST_PATTERN): tests/test_pattern.cpp src/core/pattern.cpp src/core/uti
 $(TARGET_TEST_PE_INTEGRITY): tests/test_pe_integrity.cpp src/core/pe_integrity.cpp src/core/live_source.cpp src/core/util.cpp src/core/timeline.cpp | dirs
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@ $(LDFLAGS) $(LIBS_BASE)
 
+$(TARGET_TEST_RELIABILITY): tests/test_reliability.cpp src/core/snapshot.cpp src/core/triage.cpp src/core/behavior.cpp src/core/pe_integrity.cpp src/core/live_source.cpp src/core/util.cpp src/core/timeline.cpp src/core/memsource.cpp src/core/pattern.cpp | dirs
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@ $(LDFLAGS) $(LIBS_BASE)
+
 check: tests
 	@echo [RUN] Running test_timeline...
 	@$(TARGET_TEST_TIMELINE)
@@ -99,6 +103,8 @@ check: tests
 	@$(TARGET_TEST_PATTERN)
 	@echo [RUN] Running test_pe_integrity...
 	@$(TARGET_TEST_PE_INTEGRITY)
+	@echo [RUN] Running test_reliability...
+	@$(TARGET_TEST_RELIABILITY)
 	@echo [SUCCESS] All unit tests passed!
 
 clean:

@@ -138,11 +138,25 @@ void update_triage_details_label(size_t reg_idx)
     // Append per-region average, max, and compact ASCII profile of page entropies
     if (reg.avg_entropy >= 0.0)
     {
-        char ent_buf[160];
+        std::string disp_prof = reg.entropy_ascii_profile;
+        if (disp_prof.length() > 64)
+        {
+            disp_prof = disp_prof.substr(0, 61) + "...";
+        }
+        char ent_buf[256];
         std::snprintf(ent_buf, sizeof(ent_buf), " | Entropy: avg %.2f, max %.2f [%s]%s",
-                      reg.avg_entropy, reg.max_entropy, reg.entropy_ascii_profile.c_str(),
+                      reg.avg_entropy, reg.max_entropy, disp_prof.c_str(),
                       reg.entropy_sampled ? " (sampled)" : "");
         text += ent_buf;
+        if (reg.max_consecutive_high_entropy_pages >= 4)
+        {
+            char blob_buf[128];
+            std::snprintf(blob_buf, sizeof(blob_buf), " | Contiguous Blob: %zu pages (~%zu KB at 0x%llX)",
+                          reg.max_consecutive_high_entropy_pages,
+                          reg.high_entropy_blob_size / 1024,
+                          static_cast<unsigned long long>(reg.high_entropy_blob_addr));
+            text += blob_buf;
+        }
     }
 
     SetWindowTextA(get_app_state().lbl_triage_reasons, text.c_str());

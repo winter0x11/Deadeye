@@ -61,6 +61,9 @@ struct RegionInfo
     double max_entropy = -1.0;
     std::string entropy_ascii_profile;
     bool entropy_sampled = false;
+    size_t max_consecutive_high_entropy_pages = 0;
+    uintptr_t high_entropy_blob_addr = 0;
+    SIZE_T high_entropy_blob_size = 0;
 
     // Behavioral Timeline & Detections
     DWORD last_protect = 0;

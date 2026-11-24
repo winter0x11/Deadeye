@@ -300,6 +300,17 @@ bool save_snapshot_to_file(
     }
 
     std::string meta_json = serialize_metadata_json(snapshot.metadata);
+    if (meta_json.size() > SNAPSHOT_MAX_METADATA_LEN)
+    {
+        out_err = "Snapshot metadata size exceeds maximum limit (" + std::to_string(meta_json.size()) + " bytes).";
+        return false;
+    }
+
+    if (snapshot.regions.size() > SNAPSHOT_MAX_REGION_COUNT)
+    {
+        out_err = "Snapshot region count exceeds safety limit (" + std::to_string(snapshot.regions.size()) + ").";
+        return false;
+    }
 
     DiskSnapshotHeader hdr;
     hdr.magic = SNAPSHOT_MAGIC;
@@ -310,7 +321,17 @@ bool save_snapshot_to_file(
     uint64_t total_payload = 0;
     for (const auto &reg : snapshot.regions)
     {
+        if (reg.data.size() > SNAPSHOT_MAX_SINGLE_REGION_ALLOC)
+        {
+            out_err = "Region at 0x" + to_hex_string(reg.base_address) + " payload exceeds single allocation limit.";
+            return false;
+        }
         total_payload += reg.data.size();
+    }
+    if (total_payload > SNAPSHOT_MAX_PAYLOAD_BYTES)
+    {
+        out_err = "Snapshot total payload size exceeds maximum limit.";
+        return false;
     }
     hdr.total_payload_bytes = total_payload;
     hdr.header_checksum = fnv1a64(reinterpret_cast<const uint8_t*>(meta_json.data()), meta_json.size());
@@ -405,18 +426,50 @@ bool load_snapshot_from_file(
         return false;
     }
 
-    if (hdr.version > SNAPSHOT_FORMAT_VERSION)
+    if (hdr.version == 0 || hdr.version > SNAPSHOT_FORMAT_VERSION)
     {
         out_err = "Unsupported snapshot version (" + std::to_string(hdr.version) +
-                  "). This build supports up to version " + std::to_string(SNAPSHOT_FORMAT_VERSION) + ".";
+                  "). This build supports version " + std::to_string(SNAPSHOT_FORMAT_VERSION) + ".";
         return false;
     }
 
-    uint64_t min_expected = sizeof(hdr) + hdr.metadata_len + (static_cast<uint64_t>(hdr.region_count) * sizeof(DiskRegionHeader));
+    if (hdr.metadata_len == 0 || hdr.metadata_len > SNAPSHOT_MAX_METADATA_LEN)
+    {
+        out_err = "Snapshot metadata length invalid or exceeds safety limit (" +
+                  std::to_string(hdr.metadata_len) + " bytes, limit is " +
+                  std::to_string(SNAPSHOT_MAX_METADATA_LEN) + " bytes).";
+        return false;
+    }
+
+    if (hdr.region_count > SNAPSHOT_MAX_REGION_COUNT)
+    {
+        out_err = "Snapshot region count exceeds safety limit (" +
+                  std::to_string(hdr.region_count) + " regions, limit is " +
+                  std::to_string(SNAPSHOT_MAX_REGION_COUNT) + ").";
+        return false;
+    }
+
+    if (hdr.total_payload_bytes > SNAPSHOT_MAX_PAYLOAD_BYTES)
+    {
+        out_err = "Snapshot total payload size exceeds safety limit (" +
+                  std::to_string(hdr.total_payload_bytes) + " bytes).";
+        return false;
+    }
+
+    uint64_t table_bytes = static_cast<uint64_t>(hdr.region_count) * sizeof(DiskRegionHeader);
+    uint64_t min_expected = sizeof(hdr) + static_cast<uint64_t>(hdr.metadata_len) + table_bytes;
     if (file_size < min_expected)
     {
         out_err = "Snapshot file is corrupt or truncated (file size " + std::to_string(file_size) +
-                  " bytes is less than metadata and table table size " + std::to_string(min_expected) + " bytes).";
+                  " bytes is less than metadata and table size " + std::to_string(min_expected) + " bytes).";
+        return false;
+    }
+
+    if (hdr.total_payload_bytes > file_size || min_expected > file_size - hdr.total_payload_bytes)
+    {
+        out_err = "Snapshot file is corrupt or truncated (header requires " +
+                  std::to_string(min_expected + hdr.total_payload_bytes) +
+                  " bytes, but file size is only " + std::to_string(file_size) + " bytes).";
         return false;
     }
 
@@ -452,6 +505,76 @@ bool load_snapshot_from_file(
         return false;
     }
 
+    // Comprehensive pre-validation of all region headers before payload reading
+    uint64_t sum_payload_bytes = 0;
+    for (const auto &dr : disk_regions)
+    {
+        if (dr.status > static_cast<uint8_t>(SnapshotCaptureStatus::Failed))
+        {
+            out_err = "Snapshot contains invalid capture status value: " + std::to_string(dr.status) +
+                      " for region at 0x" + to_hex_string(dr.base_address);
+            return false;
+        }
+
+        if (dr.is_partial > 1)
+        {
+            out_err = "Snapshot contains invalid is_partial flag value: " + std::to_string(dr.is_partial) +
+                      " for region at 0x" + to_hex_string(dr.base_address);
+            return false;
+        }
+
+        if (dr.bytes_captured > SNAPSHOT_MAX_SINGLE_REGION_ALLOC)
+        {
+            out_err = "Region payload at 0x" + to_hex_string(dr.base_address) +
+                      " exceeds single allocation safety cap (" + std::to_string(dr.bytes_captured) +
+                      " bytes, cap is " + std::to_string(SNAPSHOT_MAX_SINGLE_REGION_ALLOC) + ").";
+            return false;
+        }
+
+        if (dr.region_size > 0 && dr.bytes_captured > dr.region_size)
+        {
+            out_err = "Region payload at 0x" + to_hex_string(dr.base_address) +
+                      " exceeds specified region size (" + std::to_string(dr.bytes_captured) +
+                      " > " + std::to_string(dr.region_size) + ").";
+            return false;
+        }
+
+        if (dr.bytes_captured > 0)
+        {
+            if (dr.payload_offset < min_expected)
+            {
+                out_err = "Snapshot file is corrupt: region payload at 0x" + to_hex_string(dr.base_address) +
+                          " offset 0x" + to_hex_string(dr.payload_offset) + " overlaps header/metadata tables.";
+                return false;
+            }
+
+            // Guard against integer overflow in payload boundary calculations
+            if (dr.payload_offset > file_size || dr.bytes_captured > file_size - dr.payload_offset)
+            {
+                out_err = "Snapshot file is corrupt or truncated: region payload at 0x" + to_hex_string(dr.base_address) +
+                          " (offset 0x" + to_hex_string(dr.payload_offset) + ", length " +
+                          std::to_string(dr.bytes_captured) + ") extends beyond end of file (" +
+                          std::to_string(file_size) + " bytes).";
+                return false;
+            }
+        }
+
+        if (sum_payload_bytes > UINT64_MAX - dr.bytes_captured)
+        {
+            out_err = "Integer overflow in total region payload byte calculation.";
+            return false;
+        }
+        sum_payload_bytes += dr.bytes_captured;
+    }
+
+    if (sum_payload_bytes != hdr.total_payload_bytes)
+    {
+        out_err = "Snapshot integrity error: sum of region payloads (" +
+                  std::to_string(sum_payload_bytes) + " bytes) does not match header total (" +
+                  std::to_string(hdr.total_payload_bytes) + " bytes).";
+        return false;
+    }
+
     out_snapshot.regions.clear();
     out_snapshot.regions.reserve(hdr.region_count);
 
@@ -469,17 +592,12 @@ bool load_snapshot_from_file(
         sreg.status = static_cast<SnapshotCaptureStatus>(dr.status);
         sreg.is_partial = (dr.is_partial != 0);
         sreg.checksum = dr.checksum;
-        sreg.section_name = dr.section_name;
+
+        size_t sname_len = strnlen(dr.section_name, sizeof(dr.section_name));
+        sreg.section_name.assign(dr.section_name, sname_len);
 
         if (dr.bytes_captured > 0)
         {
-            if (dr.payload_offset + dr.bytes_captured > file_size)
-            {
-                out_err = "Snapshot file is corrupt: region payload at 0x" + to_hex_string(dr.base_address) +
-                          " extends past end of file.";
-                return false;
-            }
-
             in.seekg(static_cast<std::streamoff>(dr.payload_offset), std::ios::beg);
             sreg.data.resize(static_cast<size_t>(dr.bytes_captured));
             in.read(reinterpret_cast<char*>(sreg.data.data()), dr.bytes_captured);

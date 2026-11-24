@@ -651,14 +651,17 @@ bool verify_pe_module_match(const std::string &disk_path, HANDLE proc, uintptr_t
     return true;
 }
 
-// Disassembles common x86/x64 redirect instructions
+// Disassembles common x86/x64 redirect instructions and detects hotpatches
 static bool inspect_inline_hook_instruction(
     const uint8_t *code,
     size_t code_len,
+    const uint8_t *disk_code,
+    size_t disk_code_len,
     uintptr_t cur_vaddr,
     uintptr_t module_base,
     uint32_t module_size,
     HANDLE proc,
+    std::shared_ptr<MemorySource> mem_source,
     uintptr_t &out_target_addr,
     std::string &out_desc)
 {
@@ -668,6 +671,17 @@ static bool inspect_inline_hook_instruction(
     if (!code || code_len < 2)
     {
         return false;
+    }
+
+    // 0. Detect legitimate 2-byte Windows hotpatch prologue:
+    // Disk has 8B FF (MOV EDI, EDI), Live memory has EB F9 (JMP short -7)
+    if (disk_code != nullptr && disk_code_len >= 2 &&
+        disk_code[0] == 0x8B && disk_code[1] == 0xFF &&
+        code[0] == 0xEB && code[1] == 0xF9)
+    {
+        out_target_addr = cur_vaddr - 5;
+        out_desc = "Standard Windows 2-byte hotpatch prologue redirection (MOV EDI, EDI -> EB F9)";
+        return true;
     }
 
     // 1. E9 [rel32]: JMP rel32 (5 bytes)
@@ -692,9 +706,20 @@ static bool inspect_inline_hook_instruction(
         uintptr_t ptr_addr = cur_vaddr + 6 + disp;
 
         uintptr_t deref_target = 0;
-        SIZE_T read_len = 0;
-        if (proc != nullptr && ReadProcessMemory(proc, reinterpret_cast<LPCVOID>(ptr_addr), &deref_target, sizeof(uintptr_t), &read_len) &&
-            read_len == sizeof(uintptr_t))
+        bool read_ok = false;
+
+        if (mem_source != nullptr)
+        {
+            read_ok = (mem_source->read(ptr_addr, sizeof(uintptr_t), reinterpret_cast<uint8_t*>(&deref_target)) == sizeof(uintptr_t));
+        }
+        else if (proc != nullptr)
+        {
+            SIZE_T read_len = 0;
+            read_ok = (ReadProcessMemory(proc, reinterpret_cast<LPCVOID>(ptr_addr), &deref_target, sizeof(uintptr_t), &read_len) &&
+                       read_len == sizeof(uintptr_t));
+        }
+
+        if (read_ok)
         {
             if (deref_target < module_base || deref_target >= module_base + module_size)
             {
@@ -705,9 +730,9 @@ static bool inspect_inline_hook_instruction(
         }
         else
         {
-            // Even if unresolvable deref, target is an external pointer table
+            // Unresolved indirect jump pointer
             out_target_addr = ptr_addr;
-            out_desc = "JMP QWORD PTR [0x" + to_hex_string(ptr_addr) + "] (0xFF 0x25)";
+            out_desc = "UNRESOLVED_INDIRECT: JMP QWORD PTR [0x" + to_hex_string(ptr_addr) + "] (0xFF 0x25)";
             return true;
         }
     }
@@ -780,6 +805,69 @@ static bool inspect_inline_hook_instruction(
     }
 
     return false;
+}
+
+static void resolve_destination_memory_info(
+    uintptr_t addr,
+    HANDLE proc,
+    const std::vector<LoadedModuleInfo> *modules,
+    std::string &out_mod_name,
+    std::string &out_mem_type_str,
+    bool &out_is_image,
+    bool &out_is_private)
+{
+    out_mod_name = "[Unbacked / Private Memory]";
+    out_mem_type_str = "MEM_PRIVATE (PAGE_EXECUTE_READWRITE)";
+    out_is_image = false;
+    out_is_private = true;
+
+    if (addr == 0)
+    {
+        out_mod_name = "[Null Address]";
+        out_mem_type_str = "NULL";
+        out_is_private = false;
+        return;
+    }
+
+    if (modules != nullptr)
+    {
+        for (const auto &m : *modules)
+        {
+            if (addr >= m.base_address && addr < m.base_address + m.image_size)
+            {
+                out_mod_name = m.module_name;
+                out_mem_type_str = "MEM_IMAGE (" + m.module_name + ")";
+                out_is_image = true;
+                out_is_private = false;
+                break;
+            }
+        }
+    }
+
+    if (proc != nullptr)
+    {
+        MEMORY_BASIC_INFORMATION mbi = {};
+        if (VirtualQueryEx(proc, reinterpret_cast<LPCVOID>(addr), &mbi, sizeof(mbi)) == sizeof(mbi))
+        {
+            if (mbi.Type == MEM_IMAGE)
+            {
+                out_is_image = true;
+                out_is_private = false;
+                out_mem_type_str = "MEM_IMAGE (" + prot_short(mbi.Protect) + ")";
+            }
+            else if (mbi.Type == MEM_PRIVATE)
+            {
+                out_is_private = true;
+                out_mem_type_str = "MEM_PRIVATE (" + prot_short(mbi.Protect) + ")";
+            }
+            else if (mbi.Type == MEM_MAPPED)
+            {
+                out_is_image = false;
+                out_is_private = false;
+                out_mem_type_str = "MEM_MAPPED (" + prot_short(mbi.Protect) + ")";
+            }
+        }
+    }
 }
 
 static std::string resolve_address_module_name(uintptr_t addr, const std::vector<LoadedModuleInfo> *modules)
@@ -1368,29 +1456,69 @@ static bool execute_pe_integrity_compare_core(
                 {
                     out_report.count_executable_diffs++;
 
-                    // Inline hook analysis
+                    // Inline hook analysis and control-flow redirection inspection
                     uintptr_t hook_target = 0;
                     std::string hook_desc;
                     if (options.perform_hook_analysis &&
                         inspect_inline_hook_instruction(live_chunk.data() + span_start, br - span_start,
+                                                       disk_bytes + diff_file_off, (diff_file_off < disk_size) ? (disk_size - diff_file_off) : 0,
                                                        diff_vaddr, live_base, pe.size_of_image,
-                                                       proc, hook_target, hook_desc))
+                                                       proc, memory_source, hook_target, hook_desc))
                     {
-                        out_report.count_hook_candidates++;
-                        diff.category = PeIntegrityCategory::InlineHookCandidate;
-                        diff.severity = PeIntegritySeverity::Critical;
-                        diff.is_hook_candidate = true;
-                        diff.hook_target_address = hook_target;
-                        diff.hook_instruction_desc = hook_desc;
-                        diff.hook_target_module = resolve_address_module_name(hook_target, all_modules);
-
-                        std::string target_desc = (diff.hook_target_module != "[Unbacked / Private Memory]") ?
-                                                   diff.hook_target_module : "unbacked memory";
-
-                        diff.explanation = "Inline Hook Candidate: " + hook_desc + " (target in " + target_desc + ")";
-                        if (!diff.nearest_export_name.empty())
+                        if (hook_desc.find("hotpatch") != std::string::npos)
                         {
-                            diff.explanation += " near exported API " + diff.nearest_export_name;
+                            diff.is_legitimate_hotpatch = true;
+                            diff.is_expected = true;
+                            diff.category = PeIntegrityCategory::ExpectedLoaderModification;
+                            diff.severity = PeIntegritySeverity::Informational;
+                            diff.explanation = "Legitimate Windows hotpatch redirection: " + hook_desc;
+                            diff.hook_instruction_desc = hook_desc;
+                        }
+                        else if (hook_desc.rfind("UNRESOLVED_INDIRECT:", 0) == 0)
+                        {
+                            diff.is_unresolved_indirect = true;
+                            diff.is_hook_candidate = false;
+                            diff.category = PeIntegrityCategory::ModifiedExecutableCode;
+                            diff.severity = PeIntegritySeverity::Warning;
+                            diff.explanation = "Unresolved indirect jump: " + hook_desc + " (pointer could not be dereferenced; not confirmed hook)";
+                            diff.hook_instruction_desc = hook_desc;
+                        }
+                        else
+                        {
+                            out_report.count_hook_candidates++;
+                            diff.category = PeIntegrityCategory::InlineHookCandidate;
+                            diff.is_hook_candidate = true;
+                            diff.hook_target_address = hook_target;
+                            diff.hook_instruction_desc = hook_desc;
+
+                            std::string target_mod_name;
+                            std::string target_mem_type;
+                            bool is_image = false;
+                            bool is_private = true;
+                            resolve_destination_memory_info(hook_target, proc, all_modules,
+                                                           target_mod_name, target_mem_type, is_image, is_private);
+
+                            diff.hook_target_module = target_mod_name;
+                            diff.hook_target_mem_type = target_mem_type;
+
+                            if (is_image)
+                            {
+                                diff.is_external_redirection = true;
+                                diff.severity = PeIntegritySeverity::Warning;
+                                diff.explanation = "External Redirection: " + hook_desc + " (targets loaded image " +
+                                                   target_mod_name + " in " + target_mem_type + ")";
+                            }
+                            else
+                            {
+                                diff.severity = PeIntegritySeverity::Critical;
+                                diff.explanation = "Suspicious Inline Hook Candidate: " + hook_desc +
+                                                   " (target in unbacked " + target_mem_type + ")";
+                            }
+
+                            if (!diff.nearest_export_name.empty())
+                            {
+                                diff.explanation += " near exported API " + diff.nearest_export_name;
+                            }
                         }
                     }
                     else

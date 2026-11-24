@@ -516,11 +516,13 @@ void evaluate_watched_region_detections(
 
     // 3. DECRYPT_ON_WAKE:
     // Entropy drops sharply (high -> low) and new strings appear vs baseline.
+    // Ensure samples are compared at the same sample_offset to prevent false transitions in rotating windows.
     for (size_t i = 1; i < wreg.ring_samples.size(); ++i)
     {
         const auto &prev = wreg.ring_samples[i - 1];
         const auto &curr = wreg.ring_samples[i];
-        if (!prev.is_unreadable && !curr.is_unreadable &&
+        if (prev.sample_offset == curr.sample_offset &&
+            !prev.is_unreadable && !curr.is_unreadable &&
             prev.avg_entropy >= 6.8 && curr.avg_entropy <= 5.8 && (prev.avg_entropy - curr.avg_entropy) >= 1.2)
         {
             if (baselines && baselines->count(wreg.key.base) > 0)
@@ -666,13 +668,20 @@ bool run_behavior_tracker_tick(
         }
 
         WatchedRegionState &wreg = watched_regions[idx];
-        if (wreg.is_deallocated) continue;
 
         sampled_in_tick++;
         MEMORY_BASIC_INFORMATION mbi = {};
         if (VirtualQueryEx(proc, reinterpret_cast<LPCVOID>(wreg.key.base), &mbi, sizeof(mbi)) != sizeof(mbi))
         {
-            wreg.is_deallocated = true;
+            if (!wreg.is_deallocated)
+            {
+                if (ctx.timeline != nullptr)
+                {
+                    DWORD old_prot = wreg.ring_samples.empty() ? 0 : wreg.ring_samples.back().protect;
+                    ctx.timeline->record_region_disappeared(ctx.pid, wreg.key.base, wreg.size, old_prot, wreg.type);
+                }
+                wreg.is_deallocated = true;
+            }
             RegionSampleRecord rec;
             rec.timestamp_ms = now_ms;
             rec.state = MEM_FREE;
@@ -683,18 +692,42 @@ bool run_behavior_tracker_tick(
 
         if (mbi.State == MEM_FREE)
         {
-            if (!wreg.is_deallocated && ctx.timeline != nullptr)
+            if (!wreg.is_deallocated)
             {
-                DWORD old_prot = wreg.ring_samples.empty() ? 0 : wreg.ring_samples.back().protect;
-                ctx.timeline->record_region_disappeared(ctx.pid, wreg.key.base, wreg.size, old_prot, wreg.type);
+                if (ctx.timeline != nullptr)
+                {
+                    DWORD old_prot = wreg.ring_samples.empty() ? 0 : wreg.ring_samples.back().protect;
+                    ctx.timeline->record_region_disappeared(ctx.pid, wreg.key.base, wreg.size, old_prot, wreg.type);
+                }
+                wreg.is_deallocated = true;
             }
-            wreg.is_deallocated = true;
             RegionSampleRecord rec;
             rec.timestamp_ms = now_ms;
             rec.state = MEM_FREE;
             rec.is_unreadable = true;
             add_sample_to_ring(wreg, rec);
             continue;
+        }
+
+        // Detect reallocation after deallocation
+        if (wreg.is_deallocated && mbi.State == MEM_COMMIT)
+        {
+            region_generations[wreg.key.base]++;
+            wreg.key.generation = region_generations[wreg.key.base];
+            wreg.key.alloc_base = reinterpret_cast<uintptr_t>(mbi.AllocationBase);
+            wreg.size = mbi.RegionSize;
+            wreg.type = mbi.Type;
+            wreg.alloc_protect = mbi.AllocationProtect;
+            wreg.is_deallocated = false;
+            wreg.ring_samples.clear(); // Clear prior generation samples so unrelated allocations are not diffed
+            wreg.sample_window_idx = 0;
+            wreg.behavior_score = 0;
+            wreg.behavior_flags.clear();
+            wreg.evidence_summary.clear();
+            if (ctx.timeline != nullptr)
+            {
+                ctx.timeline->record_region_observed(ctx.pid, wreg.key.base, wreg.size, mbi.Protect, wreg.type);
+            }
         }
 
         // Check for protection transition
@@ -711,6 +744,8 @@ bool run_behavior_tracker_tick(
             wreg.key.alloc_base = reinterpret_cast<uintptr_t>(mbi.AllocationBase);
             wreg.key.generation = region_generations[wreg.key.base];
             wreg.size = mbi.RegionSize;
+            wreg.ring_samples.clear(); // Clear previous generation samples to prevent corrupt diffs
+            wreg.sample_window_idx = 0;
         }
 
         RegionSampleRecord rec;
@@ -748,8 +783,16 @@ bool run_behavior_tracker_tick(
         std::vector<uint8_t> read_buf(to_read);
         SIZE_T bytes_read = 0;
         LPCVOID read_addr = reinterpret_cast<LPCVOID>(wreg.key.base + offset);
+        rec.bytes_requested = to_read;
         if (ReadProcessMemory(proc, read_addr, read_buf.data(), to_read, &bytes_read) && bytes_read >= 512)
         {
+            rec.bytes_read = bytes_read;
+            rec.is_partial_read = (bytes_read < to_read);
+            if (rec.is_partial_read && ctx.partial_samples != nullptr)
+            {
+                ctx.partial_samples->fetch_add(1);
+            }
+
             rec.is_unreadable = false;
             rec.sample_offset = offset;
             rec.sample_size = bytes_read;
@@ -759,9 +802,9 @@ bool run_behavior_tracker_tick(
             SIZE_T save_len = (bytes_read < 16384) ? bytes_read : 16384;
             rec.sample_bytes.assign(read_buf.data(), read_buf.data() + save_len);
 
+            const RegionSampleRecord *prev = nullptr;
             if (!wreg.ring_samples.empty())
             {
-                const RegionSampleRecord *prev = nullptr;
                 for (auto it = wreg.ring_samples.rbegin(); it != wreg.ring_samples.rend(); ++it)
                 {
                     if (!it->is_unreadable && !it->sample_bytes.empty() && it->sample_offset == rec.sample_offset)
@@ -786,9 +829,9 @@ bool run_behavior_tracker_tick(
                 }
             }
 
-            if (ctx.timeline != nullptr && !wreg.ring_samples.empty())
+            if (ctx.timeline != nullptr && prev != nullptr)
             {
-                double prev_ent = wreg.ring_samples.back().avg_entropy;
+                double prev_ent = prev->avg_entropy;
                 if (prev_ent > 0.0 && rec.avg_entropy > 0.0 && std::abs(rec.avg_entropy - prev_ent) >= 1.5)
                 {
                     ctx.timeline->record_entropy_shift(ctx.pid, wreg.key.base, wreg.size, mbi.Protect, wreg.type, prev_ent, rec.avg_entropy);
@@ -803,6 +846,7 @@ bool run_behavior_tracker_tick(
         else
         {
             rec.is_unreadable = true;
+            rec.bytes_read = bytes_read;
         }
 
         add_sample_to_ring(wreg, rec);

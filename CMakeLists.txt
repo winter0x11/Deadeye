@@ -145,3 +145,19 @@ add_executable(test_pe_integrity
 )
 target_link_libraries(test_pe_integrity PRIVATE advapi32 user32)
 add_test(NAME test_pe_integrity COMMAND test_pe_integrity)
+
+# 5. Reliability & Security Unit Tests
+add_executable(test_reliability
+    tests/test_reliability.cpp
+    src/core/snapshot.cpp
+    src/core/triage.cpp
+    src/core/behavior.cpp
+    src/core/pe_integrity.cpp
+    src/core/live_source.cpp
+    src/core/util.cpp
+    src/core/timeline.cpp
+    src/core/memsource.cpp
+    src/core/pattern.cpp
+)
+target_link_libraries(test_reliability PRIVATE advapi32 user32)
+add_test(NAME test_reliability COMMAND test_reliability)

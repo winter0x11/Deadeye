@@ -146,11 +146,14 @@ struct RegionSampleRecord
     DWORD protect = 0;
     DWORD state = 0;
     bool is_unreadable = false;
+    bool is_partial_read = false;      // True if ReadProcessMemory read fewer bytes than requested
+    SIZE_T bytes_requested = 0;        // Requested read length
+    SIZE_T bytes_read = 0;             // Actual bytes retrieved
     uint64_t content_hash = 0;
     double avg_entropy = 0.0;
-    double changed_fraction = 0.0; // 0.0 to 1.0 vs previous sample
-    SIZE_T sample_offset = 0;      // Offset within region sampled
-    SIZE_T sample_size = 0;        // Bytes sampled at sample_offset
+    double changed_fraction = 0.0;     // 0.0 to 1.0 vs previous sample
+    SIZE_T sample_offset = 0;          // Offset within region sampled
+    SIZE_T sample_size = 0;            // Bytes sampled at sample_offset
     std::vector<uint8_t> sample_bytes; // Capped to 16384 bytes for XOR delta
 };
 

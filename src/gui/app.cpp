@@ -2985,7 +2985,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
                 "[+25] UNBACKED_EXEC: Executable memory not backed by an on-disk image file.\n\n"
                 "Entropy & Behavior Profiling Heuristics:\n"
                 "[+35] HIGH_ENTROPY_EXEC: Executable region/page with Shannon entropy >= 7.20.\n"
-                "[+20] HIGH_ENTROPY_PRIVATE: MEM_PRIVATE non-exec region >= 7.40 over >= 16 KB.\n"
+                "[+20] HIGH_ENTROPY_PRIVATE: MEM_PRIVATE non-exec region >= 7.40 over >= 16 KB, or contiguous blob >= 4 pages >= 7.50.\n"
                 "[+40] SLEEP_MASK_SUSPECT: Time-series oscillation between low/high entropy or exec/non-exec.\n"
                 "[+35] KEY_ROTATION_SUSPECT: High entropy payload with changing content hash & repeating XOR delta.\n"
                 "[+35] DECRYPT_ON_WAKE: Sharp entropy drop with newly revealed strings vs baseline.\n\n"
