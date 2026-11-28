@@ -20,7 +20,7 @@ param(
     [ValidateSet('Release', 'Debug')]
     [string]$Config = 'Release',
 
-    [switch]$BuildTests = $true
+    [switch]$BuildTests = $false
 )
 
 $ErrorActionPreference = 'Stop'
@@ -75,7 +75,7 @@ function Build-MinGW {
     }
 
     $resObj = Join-Path $buildDir "deadeye_res.o"
-    $exeOut = Join-Path $buildDir "deadeye.exe"
+    $exeOut = Join-Path $buildDir "Deadeye.exe"
 
     Write-Host "  -> Compiling resources ($resourceRc)..." -ForegroundColor DarkGray
     & windres -I $resourceDir -i $resourceRc -O coff -o $resObj
@@ -94,10 +94,10 @@ function Build-MinGW {
         $resObj,
         "-o", $exeOut,
         "-mwindows",
-        "-ladvapi32", "-lcomctl32", "-lcomdlg32", "-lgdi32", "-luser32"
+        "-ladvapi32", "-lcomctl32", "-lcomdlg32", "-lgdi32", "-luser32", "-lshell32"
     )
 
-    Write-Host "  -> Compiling deadeye.exe..." -ForegroundColor DarkGray
+    Write-Host "  -> Compiling Deadeye.exe..." -ForegroundColor DarkGray
     & g++ @gccArgs
     if ($LASTEXITCODE -ne 0) {
         throw "MinGW compilation failed with exit code $LASTEXITCODE"
@@ -132,7 +132,7 @@ function Build-MinGW {
         if (Test-Path $testDiffSrc) {
             $testDiffExe = Join-Path $buildDir "test_diff.exe"
             Write-Host "  -> Compiling and running test_diff..." -ForegroundColor DarkGray
-            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -static -static-libgcc -static-libstdc++ -Isrc $testDiffSrc (Join-Path $repoRoot "src\core\snapshot.cpp") (Join-Path $repoRoot "src\core\util.cpp") (Join-Path $repoRoot "src\core\memsource.cpp") (Join-Path $repoRoot "src\core\pattern.cpp") -o $testDiffExe
+            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -static -static-libgcc -static-libstdc++ -Isrc $testDiffSrc (Join-Path $repoRoot "src\core\snapshot.cpp") (Join-Path $repoRoot "src\core\finding.cpp") (Join-Path $repoRoot "src\core\util.cpp") (Join-Path $repoRoot "src\core\memsource.cpp") (Join-Path $repoRoot "src\core\pattern.cpp") -o $testDiffExe
             if ($LASTEXITCODE -ne 0) { throw "MinGW test_diff compilation failed" }
             & $testDiffExe
             if ($LASTEXITCODE -ne 0) { throw "test_diff failed execution" }
@@ -141,7 +141,7 @@ function Build-MinGW {
         if (Test-Path $testPatternSrc) {
             $testPatternExe = Join-Path $buildDir "test_pattern.exe"
             Write-Host "  -> Compiling and running test_pattern..." -ForegroundColor DarkGray
-            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -static -static-libgcc -static-libstdc++ -Isrc $testPatternSrc (Join-Path $repoRoot "src\core\pattern.cpp") (Join-Path $repoRoot "src\core\util.cpp") (Join-Path $repoRoot "src\core\memsource.cpp") (Join-Path $repoRoot "src\core\snapshot.cpp") -o $testPatternExe
+            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -static -static-libgcc -static-libstdc++ -Isrc $testPatternSrc (Join-Path $repoRoot "src\core\pattern.cpp") (Join-Path $repoRoot "src\core\finding.cpp") (Join-Path $repoRoot "src\core\util.cpp") (Join-Path $repoRoot "src\core\memsource.cpp") (Join-Path $repoRoot "src\core\snapshot.cpp") -o $testPatternExe
             if ($LASTEXITCODE -ne 0) { throw "MinGW test_pattern compilation failed" }
             & $testPatternExe
             if ($LASTEXITCODE -ne 0) { throw "test_pattern failed execution" }
@@ -161,10 +161,38 @@ function Build-MinGW {
         if (Test-Path $testReliabilitySrc) {
             $testReliabilityExe = Join-Path $buildDir "test_reliability.exe"
             Write-Host "  -> Compiling and running test_reliability..." -ForegroundColor DarkGray
-            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -static -static-libgcc -static-libstdc++ -Isrc $testReliabilitySrc (Join-Path $repoRoot "src\core\snapshot.cpp") (Join-Path $repoRoot "src\core\triage.cpp") (Join-Path $repoRoot "src\core\behavior.cpp") (Join-Path $repoRoot "src\core\pe_integrity.cpp") (Join-Path $repoRoot "src\core\live_source.cpp") (Join-Path $repoRoot "src\core\util.cpp") (Join-Path $repoRoot "src\core\timeline.cpp") (Join-Path $repoRoot "src\core\memsource.cpp") (Join-Path $repoRoot "src\core\pattern.cpp") -ladvapi32 -luser32 -o $testReliabilityExe
+            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -static -static-libgcc -static-libstdc++ -Isrc $testReliabilitySrc (Join-Path $repoRoot "src\core\snapshot.cpp") (Join-Path $repoRoot "src\core\finding.cpp") (Join-Path $repoRoot "src\core\triage.cpp") (Join-Path $repoRoot "src\core\behavior.cpp") (Join-Path $repoRoot "src\core\pe_integrity.cpp") (Join-Path $repoRoot "src\core\live_source.cpp") (Join-Path $repoRoot "src\core\util.cpp") (Join-Path $repoRoot "src\core\timeline.cpp") (Join-Path $repoRoot "src\core\memsource.cpp") (Join-Path $repoRoot "src\core\pattern.cpp") -ladvapi32 -luser32 -o $testReliabilityExe
             if ($LASTEXITCODE -ne 0) { throw "MinGW test_reliability compilation failed" }
             & $testReliabilityExe
             if ($LASTEXITCODE -ne 0) { throw "test_reliability failed execution" }
+        }
+
+        $testForensicsSrc = Join-Path $repoRoot "tests\test_forensics.cpp"
+        if (Test-Path $testForensicsSrc) {
+            $testForensicsExe = Join-Path $buildDir "test_forensics.exe"
+            Write-Host "  -> Compiling and running test_forensics..." -ForegroundColor DarkGray
+            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -static -static-libgcc -static-libstdc++ -Isrc $testForensicsSrc (Join-Path $repoRoot "src\core\forensics.cpp") (Join-Path $repoRoot "src\core\finding.cpp") (Join-Path $repoRoot "src\core\pe_integrity.cpp") (Join-Path $repoRoot "src\core\live_source.cpp") (Join-Path $repoRoot "src\core\util.cpp") (Join-Path $repoRoot "src\core\timeline.cpp") (Join-Path $repoRoot "src\core\pe_source.cpp") (Join-Path $repoRoot "src\core\memsource.cpp") (Join-Path $repoRoot "src\core\pattern.cpp") -ladvapi32 -luser32 -o $testForensicsExe
+            if ($LASTEXITCODE -ne 0) { throw "MinGW test_forensics compilation failed" }
+            & $testForensicsExe
+            if ($LASTEXITCODE -ne 0) { throw "test_forensics failed execution" }
+        }
+
+        $testLayoutSrc = Join-Path $repoRoot "tests\test_layout.cpp"
+        if (Test-Path $testLayoutSrc) {
+            $testLayoutExe = Join-Path $buildDir "test_layout.exe"
+            Write-Host "  -> Compiling and running test_layout..." -ForegroundColor DarkGray
+            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -static -static-libgcc -static-libstdc++ -Isrc $testLayoutSrc (Join-Path $repoRoot "src\core\layout.cpp") (Join-Path $repoRoot "src\core\finding.cpp") (Join-Path $repoRoot "src\core\pattern.cpp") (Join-Path $repoRoot "src\core\snapshot.cpp") (Join-Path $repoRoot "src\core\memsource.cpp") (Join-Path $repoRoot "src\core\util.cpp") -ladvapi32 -luser32 -o $testLayoutExe
+            if ($LASTEXITCODE -ne 0) { throw "MinGW test_layout compilation failed" }
+            & $testLayoutExe
+            if ($LASTEXITCODE -ne 0) { throw "test_layout failed execution" }
+        }
+
+        $testGoldenSrc = Join-Path $repoRoot "tests\test_golden_export.cpp"
+        if (Test-Path $testGoldenSrc) {
+            $testGoldenExe = Join-Path $buildDir "test_golden_export.exe"
+            Write-Host "  -> Compiling test_golden_export..." -ForegroundColor DarkGray
+            & g++ -std=c++17 -m64 -Wall -Wextra -pedantic $optFlag -static -static-libgcc -static-libstdc++ -Isrc $testGoldenSrc (Join-Path $repoRoot "src\core\util.cpp") (Join-Path $repoRoot "src\core\finding.cpp") (Join-Path $repoRoot "src\core\memsource.cpp") (Join-Path $repoRoot "src\core\live_source.cpp") (Join-Path $repoRoot "src\core\triage.cpp") (Join-Path $repoRoot "src\core\json_export.cpp") (Join-Path $repoRoot "src\core\timeline.cpp") (Join-Path $repoRoot "src\core\pattern.cpp") -ladvapi32 -luser32 -o $testGoldenExe
+            if ($LASTEXITCODE -ne 0) { throw "MinGW test_golden_export compilation failed" }
         }
     }
 
@@ -221,7 +249,7 @@ function Build-MSVC {
     }
 
     $resFile = Join-Path $buildDir "deadeye_msvc_res.res"
-    $exeOut = Join-Path $buildDir "deadeye_msvc.exe"
+    $exeOut = Join-Path $buildDir "Deadeye_msvc.exe"
 
     Write-Host "  -> Compiling resources ($resourceRc)..." -ForegroundColor DarkGray
     & rc /nologo /i $resourceDir /fo $resFile $resourceRc
@@ -237,14 +265,16 @@ function Build-MSVC {
         $resFile,
         "/Fe:$exeOut",
         "/link", "/SUBSYSTEM:WINDOWS",
-        "advapi32.lib", "comctl32.lib", "comdlg32.lib", "user32.lib", "gdi32.lib"
+        "advapi32.lib", "comctl32.lib", "comdlg32.lib", "user32.lib", "gdi32.lib", "shell32.lib"
     )
 
-    Write-Host "  -> Compiling deadeye_msvc.exe..." -ForegroundColor DarkGray
+    Write-Host "  -> Compiling Deadeye_msvc.exe..." -ForegroundColor DarkGray
     & cl @clArgs
     if ($LASTEXITCODE -ne 0) {
         throw "MSVC compilation failed with exit code $LASTEXITCODE"
     }
+
+    Write-Host "  [+] MSVC build successful: $exeOut" -ForegroundColor Green
 
     # Clean up intermediate .obj files
     Get-ChildItem -Path $repoRoot -Filter *.obj | Remove-Item -Force -ErrorAction SilentlyContinue

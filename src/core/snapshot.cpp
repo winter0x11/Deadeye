@@ -706,6 +706,25 @@ bool compare_snapshots(
             rdiff.summary = "Region was deallocated or freed in Snapshot B.";
             out_report.count_removed_regions++;
             out_report.region_diffs.push_back(std::move(rdiff));
+
+            Finding f;
+            f.finding_id = generate_finding_id();
+            f.check_name = "snapshot_diff_removed";
+            f.pid = snap_b.metadata.pid;
+            f.process_name = snap_b.metadata.process_name;
+            f.region_base = reg_a.base_address;
+            f.allocation_base = reg_a.alloc_base;
+            f.size = reg_a.region_size;
+            f.protect = reg_a.protect;
+            f.type = reg_a.type;
+            f.category = FindingCategory::Observed;
+            f.severity = FindingSeverity::Info;
+            f.confidence = FindingConfidence::High;
+            f.explanation = "Memory region was deallocated or freed in target snapshot.";
+            f.evidence.push_back("Prior protection: " + prot_full(reg_a.protect));
+            f.evidence.push_back("Prior type: " + type_full(reg_a.type));
+            f.enforce_rules();
+            out_report.findings.push_back(std::move(f));
             continue;
         }
 
@@ -722,6 +741,27 @@ bool compare_snapshots(
             out_report.count_added_regions++;
             out_report.total_changed_bytes += reg_b.bytes_captured;
             out_report.region_diffs.push_back(std::move(rdiff));
+
+            Finding f;
+            f.finding_id = generate_finding_id();
+            f.check_name = "snapshot_diff_added";
+            f.pid = snap_b.metadata.pid;
+            f.process_name = snap_b.metadata.process_name;
+            f.region_base = reg_b.base_address;
+            f.allocation_base = reg_b.alloc_base;
+            f.size = reg_b.region_size;
+            f.protect = reg_b.protect;
+            f.type = reg_b.type;
+            bool is_exec = is_executable_protect(reg_b.protect);
+            f.category = is_exec ? FindingCategory::Indicator : FindingCategory::Observed;
+            f.severity = is_exec ? FindingSeverity::Medium : FindingSeverity::Info;
+            f.confidence = FindingConfidence::High;
+            f.explanation = is_exec ? "New executable memory region allocated in target snapshot." : "New memory region allocated in target snapshot.";
+            f.evidence.push_back("Protection: " + prot_full(reg_b.protect));
+            f.evidence.push_back("Type: " + type_full(reg_b.type));
+            f.evidence.push_back("Bytes captured: " + std::to_string(reg_b.bytes_captured));
+            f.enforce_rules();
+            out_report.findings.push_back(std::move(f));
             continue;
         }
 
@@ -842,6 +882,36 @@ bool compare_snapshots(
                 desc += "[Partial Capture]";
             }
             rdiff.summary = desc;
+
+            Finding f;
+            f.finding_id = generate_finding_id();
+            f.check_name = "snapshot_diff_modified";
+            f.pid = snap_b.metadata.pid;
+            f.process_name = snap_b.metadata.process_name;
+            f.region_base = base;
+            f.allocation_base = (reg_b.alloc_base != 0 ? reg_b.alloc_base : reg_a.alloc_base);
+            f.size = rdiff.region_size;
+            f.protect = rdiff.new_protect;
+            f.type = rdiff.new_type;
+            bool exec_trans = (!is_executable_protect(rdiff.old_protect) && is_executable_protect(rdiff.new_protect));
+            f.category = exec_trans ? FindingCategory::Indicator : FindingCategory::Observed;
+            f.severity = exec_trans ? FindingSeverity::High : (rdiff.content_changed ? FindingSeverity::Medium : FindingSeverity::Low);
+            f.confidence = FindingConfidence::High;
+            f.explanation = rdiff.summary;
+            if (rdiff.content_changed)
+            {
+                f.evidence.push_back("Bytes changed: " + std::to_string(rdiff.total_changed_bytes) + " bytes across " + std::to_string(rdiff.changed_ranges.size()) + " range(s)");
+            }
+            if (rdiff.protection_changed)
+            {
+                f.evidence.push_back("Protection transition: " + prot_short(rdiff.old_protect) + " -> " + prot_short(rdiff.new_protect));
+            }
+            if (rdiff.type_changed)
+            {
+                f.evidence.push_back("Type transition: " + type_short(rdiff.old_type) + " -> " + type_short(rdiff.new_type));
+            }
+            f.enforce_rules();
+            out_report.findings.push_back(std::move(f));
         }
         else
         {
@@ -976,6 +1046,19 @@ std::string export_diff_json(
         ss << "\n";
     }
 
+    ss << "  ],\n";
+    ss << "  \"findings\": [\n";
+    for (size_t i = 0; i < report.findings.size(); ++i)
+    {
+        std::string item_json = export_finding_json(report.findings[i], true);
+        std::istringstream lss(item_json);
+        std::string line;
+        while (std::getline(lss, line))
+        {
+            ss << "    " << line << "\n";
+        }
+        if (i + 1 < report.findings.size()) ss << ",\n";
+    }
     ss << "  ]\n}\n";
     return ss.str();
 }

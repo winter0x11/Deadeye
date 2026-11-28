@@ -150,5 +150,13 @@ int main()
     test_timeline_capacity_and_json();
 
     std::cout << "[SUCCESS] All Memory Timeline tests passed!" << std::endl;
+#ifdef _WIN32
+    DWORD pids[2];
+    if (GetConsoleProcessList(pids, 2) <= 1)
+    {
+        std::cout << "\nPress Enter to exit..." << std::endl;
+        std::cin.get();
+    }
+#endif
     return 0;
 }

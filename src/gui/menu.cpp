@@ -93,6 +93,7 @@ HMENU create_application_menu()
     AppendMenuA(hDiffMenu, MF_STRING, IDM_DIFF_VIEW_STRINGS, "View Newly &Revealed Strings...\tCtrl+U");
     AppendMenuA(hDiffMenu, MF_SEPARATOR, 0, nullptr);
     AppendMenuA(hDiffMenu, MF_STRING, IDM_DIFF_PE_INTEGRITY, "PE &Integrity Comparison...\tCtrl+Shift+I");
+    AppendMenuA(hDiffMenu, MF_STRING, IDM_BINARY_FORENSICS, "Binary &Modification Forensics...\tCtrl+M");
     AppendMenuA(hMenuBar, MF_POPUP, reinterpret_cast<UINT_PTR>(hDiffMenu), "&Snapshots");
 
     // 7. Timeline Menu
@@ -129,6 +130,7 @@ HACCEL create_application_accelerators()
         { FCONTROL | FVIRTKEY, 'S', ID_BTN_EXPORT_JSON },
         { FCONTROL | FVIRTKEY, 'F', IDM_EDIT_FIND_PATTERN },
         { FCONTROL | FSHIFT | FVIRTKEY, 'F', IDM_EDIT_ADV_SEARCH },
+        { FCONTROL | FVIRTKEY, 'M', IDM_BINARY_FORENSICS },
         { FVIRTKEY, VK_F3, ID_BTN_NEXT_HIT },
         { FVIRTKEY, VK_F5, ID_BTN_LOAD },
         { FCONTROL | FVIRTKEY, 'C', IDM_EDIT_COPY_ADDR },

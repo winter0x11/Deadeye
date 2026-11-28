@@ -209,5 +209,13 @@ int main()
     test_file_diff_and_json_export();
 
     std::cout << "[SUCCESS] All Memory Diff tests passed!" << std::endl;
+#ifdef _WIN32
+    DWORD pids[2];
+    if (GetConsoleProcessList(pids, 2) <= 1)
+    {
+        std::cout << "\nPress Enter to exit..." << std::endl;
+        std::cin.get();
+    }
+#endif
     return 0;
 }

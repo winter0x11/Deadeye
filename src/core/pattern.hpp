@@ -10,6 +10,7 @@
 #include <atomic>
 #include <memory>
 #include <windows.h>
+#include "core/finding.hpp"
 
 inline constexpr size_t MAX_HITS_PER_REGION = 10000;
 
@@ -49,6 +50,9 @@ struct PatternMatchResult
     DWORD type = 0;
     std::string preview_hex;
     std::string preview_ascii;
+
+    core::Finding to_finding(DWORD pid = 0, const std::string &proc_name = "") const;
+    static PatternMatchResult from_finding(const core::Finding &f);
 };
 
 enum class SearchScope
@@ -76,14 +80,14 @@ class MemorySource;
 struct RegionInfo;
 namespace core { struct ProcessSnapshot; }
 
-std::vector<PatternMatchResult> search_memory_pattern(
+std::vector<core::Finding> search_memory_pattern(
     std::shared_ptr<MemorySource> source,
     const std::vector<RegionInfo> &regions,
     const SearchOptions &options,
     std::atomic<bool> *abort_flag = nullptr,
     SearchProgressCallback progress_cb = nullptr);
 
-std::vector<PatternMatchResult> search_snapshot_pattern(
+std::vector<core::Finding> search_snapshot_pattern(
     const core::ProcessSnapshot &snapshot,
     const SearchOptions &options,
     std::atomic<bool> *abort_flag = nullptr,

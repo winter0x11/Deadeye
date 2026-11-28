@@ -15,6 +15,8 @@
 #include "gui/pe_options_dialog.hpp"
 #include "gui/search_dialog.hpp"
 #include "gui/pe_integrity_dialog.hpp"
+#include "gui/forensics_dialog.hpp"
+#include "core/forensics.hpp"
 
 #include "core/scoring.hpp"
 #include "core/util.hpp"
@@ -28,6 +30,7 @@
 
 #include <commctrl.h>
 #include <commdlg.h>
+#include <shellapi.h>
 #include <cstdio>
 #include <cstring>
 #include <string>
@@ -1291,6 +1294,16 @@ void on_pe_integrity_dialog()
     open_pe_integrity_dialog(get_app_state().hwnd_main);
 }
 
+void on_binary_forensics_dialog()
+{
+    std::string cur_path;
+    if (get_app_state().current_source)
+    {
+        cur_path = get_app_state().current_source->get_file_path();
+    }
+    open_forensics_dialog(get_app_state().hwnd_main, cur_path);
+}
+
 void on_export_region_binary()
 {
     if (!get_app_state().has_selection || get_app_state().selected_region >= get_app_state().regions.size())
@@ -1623,24 +1636,10 @@ void evaluate_memory_behavior_heartbeat()
     }
 }
 
-void on_open_memory_source()
+void load_memory_source_file(const std::string &filepath)
 {
-    char file_buf[MAX_PATH] = {};
-    OPENFILENAMEA ofn = {};
-    ofn.lStructSize = sizeof(ofn);
-    ofn.hwndOwner = get_app_state().hwnd_main;
-    ofn.lpstrFilter = "Executable & Binary Files (*.exe;*.dll;*.sys;*.bin;*.*)\0*.exe;*.dll;*.sys;*.bin;*.*\0PE Files (*.exe;*.dll;*.sys)\0*.exe;*.dll;*.sys\0All Files (*.*)\0*.*\0";
-    ofn.lpstrFile = file_buf;
-    ofn.nMaxFile = sizeof(file_buf);
-    ofn.lpstrTitle = "Open Executable or Binary File";
-    ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST;
+    if (filepath.empty()) return;
 
-    if (!GetOpenFileNameA(&ofn))
-    {
-        return;
-    }
-
-    std::string filepath(file_buf);
     uintptr_t pe_base = 0;
     bool is_pe = false;
     get_pe_default_base(filepath, pe_base, is_pe);
@@ -1768,6 +1767,65 @@ void on_open_memory_source()
     set_status(status);
 }
 
+void on_open_memory_source()
+{
+    char file_buf[MAX_PATH] = {};
+    OPENFILENAMEA ofn = {};
+    ofn.lStructSize = sizeof(ofn);
+    ofn.hwndOwner = get_app_state().hwnd_main;
+    ofn.lpstrFilter = "Executable & Binary Files (*.exe;*.dll;*.sys;*.bin;*.*)\0*.exe;*.dll;*.sys;*.bin;*.*\0PE Files (*.exe;*.dll;*.sys)\0*.exe;*.dll;*.sys\0All Files (*.*)\0*.*\0";
+    ofn.lpstrFile = file_buf;
+    ofn.nMaxFile = sizeof(file_buf);
+    ofn.lpstrTitle = "Open Executable or Binary File";
+    ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST;
+
+    if (!GetOpenFileNameA(&ofn))
+    {
+        return;
+    }
+
+    load_memory_source_file(file_buf);
+}
+
+void handle_file_drop(const std::string &filepath)
+{
+    if (filepath.empty()) return;
+
+    // Check extension
+    std::string ext;
+    size_t dot_pos = filepath.find_last_of('.');
+    if (dot_pos != std::string::npos)
+    {
+        ext = filepath.substr(dot_pos);
+        for (char &c : ext) c = static_cast<char>(std::tolower(c));
+    }
+
+    if (ext == ".desnap")
+    {
+        core::ProcessSnapshot snap;
+        std::string err;
+        if (core::load_snapshot_from_file(filepath, snap, err))
+        {
+            get_app_state().snapshot_store.push_back(std::move(snap));
+            const auto &s = get_app_state().snapshot_store.back();
+            std::string msg = "Dropped snapshot loaded: '" + s.metadata.name + "' (" +
+                              std::to_string(s.regions.size()) + " regions, PID " +
+                              std::to_string(s.metadata.pid) + ", captured at " + s.metadata.timestamp_str + ")";
+            set_status(msg);
+            update_diff_combo();
+            MessageBoxA(get_app_state().hwnd_main, msg.c_str(), "Deadeye - Snapshot Dropped", MB_OK | MB_ICONINFORMATION);
+        }
+        else
+        {
+            MessageBoxA(get_app_state().hwnd_main, ("Failed to load dropped snapshot: " + err).c_str(), "Deadeye - Snapshot Error", MB_OK | MB_ICONERROR);
+        }
+        return;
+    }
+
+    // Binary / Executable / PE / Raw file
+    load_memory_source_file(filepath);
+}
+
 LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 {
     switch (msg)
@@ -1776,6 +1834,36 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
     {
         get_app_state().hwnd_main = hwnd;
         HINSTANCE hInst = GetModuleHandleA(nullptr);
+
+        DragAcceptFiles(hwnd, TRUE);
+
+        // Allow Drag and Drop messages across integrity levels (UIPI) if running elevated
+        HMODULE hUser32 = GetModuleHandleA("user32.dll");
+        if (hUser32)
+        {
+            typedef BOOL (WINAPI *PFN_ChangeWindowMessageFilterEx)(HWND, UINT, DWORD, void*);
+            typedef BOOL (WINAPI *PFN_ChangeWindowMessageFilter)(UINT, DWORD);
+
+            auto pChangeFilterEx = reinterpret_cast<PFN_ChangeWindowMessageFilterEx>(
+                reinterpret_cast<void*>(GetProcAddress(hUser32, "ChangeWindowMessageFilterEx")));
+            if (pChangeFilterEx)
+            {
+                pChangeFilterEx(hwnd, WM_DROPFILES, 1 /*MSGFLT_ALLOW*/, nullptr);
+                pChangeFilterEx(hwnd, 0x0049 /*WM_COPYGLOBALDATA*/, 1 /*MSGFLT_ALLOW*/, nullptr);
+                pChangeFilterEx(hwnd, WM_COPYDATA, 1 /*MSGFLT_ALLOW*/, nullptr);
+            }
+            else
+            {
+                auto pChangeFilter = reinterpret_cast<PFN_ChangeWindowMessageFilter>(
+                    reinterpret_cast<void*>(GetProcAddress(hUser32, "ChangeWindowMessageFilter")));
+                if (pChangeFilter)
+                {
+                    pChangeFilter(WM_DROPFILES, 1 /*MSGFLT_ADD*/);
+                    pChangeFilter(0x0049 /*WM_COPYGLOBALDATA*/, 1 /*MSGFLT_ADD*/);
+                    pChangeFilter(WM_COPYDATA, 1 /*MSGFLT_ADD*/);
+                }
+            }
+        }
 
         get_app_state().ui_font = CreateFontA(15, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
                                 DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
@@ -2799,6 +2887,10 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         {
             on_pe_integrity_dialog();
         }
+        else if (id == IDM_BINARY_FORENSICS)
+        {
+            on_binary_forensics_dialog();
+        }
         else if (id == IDM_BEHAVIOR_PIN)
         {
             if (get_app_state().has_selection && get_app_state().selected_region < get_app_state().regions.size())
@@ -3123,6 +3215,19 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         return 0;
     }
 
+    case WM_DROPFILES:
+    {
+        HDROP hDrop = reinterpret_cast<HDROP>(wp);
+        char filePath[MAX_PATH] = {};
+        UINT numFiles = DragQueryFileA(hDrop, 0xFFFFFFFF, nullptr, 0);
+        if (numFiles > 0 && DragQueryFileA(hDrop, 0, filePath, sizeof(filePath)) > 0)
+        {
+            handle_file_drop(filePath);
+        }
+        DragFinish(hDrop);
+        return 0;
+    }
+
     case WM_DESTROY:
         KillTimer(hwnd, IDT_HEARTBEAT);
         get_app_state().scan_abort.store(true, std::memory_order_relaxed);
@@ -3236,6 +3341,8 @@ int run_gui(HINSTANCE hInst, int nCmdShow)
     HWND hwnd = CreateWindowA("DeadeyeHexViewer", "Deadeye",
                               WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT,
                               1220, 740, nullptr, nullptr, hInst, nullptr);
+
+    DragAcceptFiles(hwnd, TRUE);
 
     if (hIconBig != nullptr)
     {

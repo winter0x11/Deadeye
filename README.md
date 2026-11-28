@@ -57,7 +57,7 @@ ctest --test-dir build -C Release --output-on-failure
 ### Option 2: GNU Make (MinGW-w64)
 
 ```bash
-# Build deadeye.exe and test_target.exe
+# Build Deadeye.exe and test_target.exe
 make
 
 # Run the test suite

@@ -1,5 +1,5 @@
 # tests/verify_golden.ps1
-# Runs test_target (all modes), captures triage JSON with deadeye, and compares against tests/golden/triage_all.json
+# Runs test_target (all modes), captures triage JSON using test_golden_export, and compares against tests/golden/triage_all.json
 
 $ErrorActionPreference = "Stop"
 
@@ -7,7 +7,7 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $repoRoot
 
 $testTargetExe = Join-Path $repoRoot "build\test_target.exe"
-$deadeyeExe = Join-Path $repoRoot "build\deadeye.exe"
+$exportExe = Join-Path $repoRoot "build\test_golden_export.exe"
 $goldenJson = Join-Path $repoRoot "tests\golden\triage_all.json"
 $currentJson = Join-Path $repoRoot "tests\triage_current.json"
 
@@ -15,13 +15,19 @@ if (-not (Test-Path $testTargetExe)) {
     Write-Error "test_target.exe not found at $testTargetExe"
     exit 1
 }
-if (-not (Test-Path $deadeyeExe)) {
-    Write-Error "deadeye.exe not found at $deadeyeExe"
-    exit 1
-}
 if (-not (Test-Path $goldenJson)) {
     Write-Error "Golden reference not found at $goldenJson"
     exit 1
+}
+
+# Compile test_golden_export helper if not already built
+if (-not (Test-Path $exportExe)) {
+    Write-Host "[*] Compiling test_golden_export helper..." -ForegroundColor DarkGray
+    & g++ -std=c++17 -m64 -O2 -Isrc "$repoRoot\tests\test_golden_export.cpp" "$repoRoot\src\core\util.cpp" "$repoRoot\src\core\memsource.cpp" "$repoRoot\src\core\live_source.cpp" "$repoRoot\src\core\triage.cpp" "$repoRoot\src\core\json_export.cpp" "$repoRoot\src\core\timeline.cpp" "$repoRoot\src\core\pattern.cpp" -ladvapi32 -luser32 -static -static-libgcc -static-libstdc++ -o $exportExe
+    if ($LASTEXITCODE -ne 0) {
+        Write-Error "Failed to compile test_golden_export helper"
+        exit 1
+    }
 }
 
 # 1. Start test_target with auto-pilot paused (all modes pre-allocated)
@@ -30,10 +36,10 @@ Start-Sleep -Milliseconds 1200
 $targetPid = $proc.Id
 
 try {
-    # 2. Run deadeye headless export
-    $deadeye = Start-Process -FilePath $deadeyeExe -ArgumentList "--json $targetPid `"$currentJson`"" -PassThru -Wait
-    if ($deadeye.ExitCode -ne 0) {
-        Write-Error "deadeye --json exited with code $($deadeye.ExitCode)"
+    # 2. Run golden export test helper
+    $exportProc = Start-Process -FilePath $exportExe -ArgumentList "$targetPid `"$currentJson`"" -PassThru -Wait
+    if ($exportProc.ExitCode -ne 0) {
+        Write-Error "test_golden_export exited with code $($exportProc.ExitCode)"
         exit 1
     }
 } finally {

@@ -305,14 +305,53 @@ static void build_previews(const uint8_t *data, size_t data_len, size_t hit_offs
     }
 }
 
-std::vector<PatternMatchResult> search_memory_pattern(
+core::Finding PatternMatchResult::to_finding(DWORD pid, const std::string &proc_name) const
+{
+    core::Finding f;
+    f.finding_id = core::generate_finding_id();
+    f.check_name = "pattern_match";
+    f.pid = pid;
+    f.process_name = proc_name;
+    f.region_base = region_base;
+    f.allocation_base = region_base;
+    f.size = region_size;
+    f.protect = protect;
+    f.type = type;
+    f.match_address = match_address;
+    f.category = core::FindingCategory::Confirmed;
+    f.severity = core::FindingSeverity::Info;
+    f.confidence = core::FindingConfidence::High;
+    f.preview_hex = preview_hex;
+    f.preview_ascii = preview_ascii;
+    f.explanation = "Byte pattern matched target sequence at 0x" + to_hex_string(match_address);
+    f.evidence.push_back("Pattern match hit at address 0x" + to_hex_string(match_address));
+    if (!preview_hex.empty()) f.evidence.push_back("Hex preview: " + preview_hex);
+    if (!preview_ascii.empty()) f.evidence.push_back("ASCII preview: " + preview_ascii);
+    f.enforce_rules();
+    return f;
+}
+
+PatternMatchResult PatternMatchResult::from_finding(const core::Finding &f)
+{
+    PatternMatchResult r;
+    r.match_address = f.match_address;
+    r.region_base = f.region_base;
+    r.region_size = f.size;
+    r.protect = f.protect;
+    r.type = f.type;
+    r.preview_hex = f.preview_hex;
+    r.preview_ascii = f.preview_ascii;
+    return r;
+}
+
+std::vector<core::Finding> search_memory_pattern(
     std::shared_ptr<MemorySource> source,
     const std::vector<RegionInfo> &regions,
     const SearchOptions &options,
     std::atomic<bool> *abort_flag,
     SearchProgressCallback progress_cb)
 {
-    std::vector<PatternMatchResult> results;
+    std::vector<core::Finding> results;
     if (!source || regions.empty() || options.pattern.bytes.empty())
     {
         return results;
@@ -400,13 +439,25 @@ std::vector<PatternMatchResult> search_memory_pattern(
                     }
                 }
 
-                PatternMatchResult res;
-                res.match_address = match_addr;
+                core::Finding res;
+                res.finding_id = core::generate_finding_id();
+                res.check_name = "pattern_match";
+                res.pid = source ? source->get_pid() : 0;
                 res.region_base = reg.base;
-                res.region_size = reg.size;
+                res.allocation_base = reg.base;
+                res.size = reg.size;
                 res.protect = reg.protect;
                 res.type = reg.type;
+                res.match_address = match_addr;
+                res.category = core::FindingCategory::Confirmed;
+                res.severity = core::FindingSeverity::Info;
+                res.confidence = core::FindingConfidence::High;
                 build_previews(chunk_buf.data(), bytes_read, h, res.preview_hex, res.preview_ascii);
+                res.explanation = "Byte pattern matched target sequence at 0x" + to_hex_string(match_addr);
+                res.evidence.push_back("Pattern match hit at address 0x" + to_hex_string(match_addr));
+                res.evidence.push_back("Hex preview: " + res.preview_hex);
+                res.evidence.push_back("ASCII preview: " + res.preview_ascii);
+                res.enforce_rules();
 
                 results.push_back(std::move(res));
                 if (results.size() >= options.max_results)
@@ -460,13 +511,13 @@ std::vector<PatternMatchResult> search_memory_pattern(
     return results;
 }
 
-std::vector<PatternMatchResult> search_snapshot_pattern(
+std::vector<core::Finding> search_snapshot_pattern(
     const core::ProcessSnapshot &snapshot,
     const SearchOptions &options,
     std::atomic<bool> *abort_flag,
     SearchProgressCallback progress_cb)
 {
-    std::vector<PatternMatchResult> results;
+    std::vector<core::Finding> results;
     if (snapshot.regions.empty() || options.pattern.bytes.empty())
     {
         return results;
@@ -516,13 +567,26 @@ std::vector<PatternMatchResult> search_snapshot_pattern(
                 }
             }
 
-            PatternMatchResult res;
-            res.match_address = match_addr;
+            core::Finding res;
+            res.finding_id = core::generate_finding_id();
+            res.check_name = "pattern_match";
+            res.pid = snapshot.metadata.pid;
+            res.process_name = snapshot.metadata.process_name;
             res.region_base = reg.base_address;
-            res.region_size = reg.region_size;
+            res.allocation_base = reg.alloc_base != 0 ? reg.alloc_base : reg.base_address;
+            res.size = reg.region_size;
             res.protect = reg.protect;
             res.type = reg.type;
+            res.match_address = match_addr;
+            res.category = core::FindingCategory::Confirmed;
+            res.severity = core::FindingSeverity::Info;
+            res.confidence = core::FindingConfidence::High;
             build_previews(reg.data.data(), reg.data.size(), h, res.preview_hex, res.preview_ascii);
+            res.explanation = "Byte pattern matched target sequence in snapshot at 0x" + to_hex_string(match_addr);
+            res.evidence.push_back("Snapshot pattern match hit at address 0x" + to_hex_string(match_addr));
+            res.evidence.push_back("Hex preview: " + res.preview_hex);
+            res.evidence.push_back("ASCII preview: " + res.preview_ascii);
+            res.enforce_rules();
 
             results.push_back(std::move(res));
             if (results.size() >= options.max_results)

@@ -1,778 +1,664 @@
 {
   "source": {
     "kind": "Live",
-    "name": "live process: PID 6680 (test_target.exe)",
+    "name": "live process: PID 8516 (test_target.exe)",
     "base": "0x0",
     "synthetic_protection": false
   },
-  "pid": 6680,
+  "pid": 8516,
   "wow64_unsupported": false,
   "rules_not_evaluated": ["STATIC_WX_SECTION", "STATIC_EP_OUTSIDE_EXEC", "STATIC_NONTRIVIAL_OVERLAY"],
   "entropy": [
     {
       "base": "0x7FFE0000",
-      "avg_entropy": 0.493907,
-      "max_entropy": 0.493907,
+      "avg_entropy": 0.514175,
+      "max_entropy": 0.514175,
       "ascii_profile": "."
     },
     {
-      "base": "0x7FFE1000",
+      "base": "0x7FFEA000",
       "avg_entropy": 0.038888,
       "max_entropy": 0.038888,
       "ascii_profile": "."
     },
     {
-      "base": "0x427AA1D000",
-      "avg_entropy": 0.146297,
-      "max_entropy": 0.428199,
+      "base": "0x6002BCF000",
+      "avg_entropy": 0.147128,
+      "max_entropy": 0.425631,
       "ascii_profile": "........."
     },
     {
-      "base": "0x427ADFC000",
-      "avg_entropy": 2.073484,
-      "max_entropy": 2.341168,
-      "ascii_profile": "..__"
+      "base": "0x6002DFD000",
+      "avg_entropy": 2.259375,
+      "max_entropy": 2.745419,
+      "ascii_profile": ".__"
     },
     {
-      "base": "0x427AFFE000",
-      "avg_entropy": 2.088811,
-      "max_entropy": 2.355584,
-      "ascii_profile": "_."
-    },
-    {
-      "base": "0x427B1FE000",
-      "avg_entropy": 1.889656,
-      "max_entropy": 2.449502,
-      "ascii_profile": "_."
-    },
-    {
-      "base": "0x427B3FE000",
-      "avg_entropy": 1.683445,
-      "max_entropy": 2.301936,
+      "base": "0x6002FFE000",
+      "avg_entropy": 1.310337,
+      "max_entropy": 2.380646,
       "ascii_profile": "._"
     },
     {
-      "base": "0x1B257560000",
-      "avg_entropy": 0.066625,
-      "max_entropy": 1.065992,
+      "base": "0x60031FE000",
+      "avg_entropy": 1.261576,
+      "max_entropy": 1.937193,
+      "ascii_profile": ".."
+    },
+    {
+      "base": "0x60033FE000",
+      "avg_entropy": 2.305611,
+      "max_entropy": 2.579414,
+      "ascii_profile": "__"
+    },
+    {
+      "base": "0x223DC410000",
+      "avg_entropy": 0.039133,
+      "max_entropy": 0.626129,
       "ascii_profile": "................"
     },
     {
-      "base": "0x1B257570000",
+      "base": "0x223DC420000",
       "avg_entropy": 3.245469,
       "max_entropy": 3.725248,
       "ascii_profile": "__"
     },
     {
-      "base": "0x1B257580000",
+      "base": "0x223DC430000",
       "avg_entropy": 3.078027,
       "max_entropy": 6.273183,
       "ascii_profile": "__________________________-=_"
     },
     {
-      "base": "0x1B2575A0000",
-      "avg_entropy": 2.777732,
+      "base": "0x223DC450000",
+      "avg_entropy": 2.778523,
       "max_entropy": 3.718869,
       "ascii_profile": "___."
     },
     {
-      "base": "0x1B2575B0000",
-      "avg_entropy": 0.835197,
-      "max_entropy": 0.835197,
+      "base": "0x223DC460000",
+      "avg_entropy": 0.833921,
+      "max_entropy": 0.833921,
       "ascii_profile": "."
     },
     {
-      "base": "0x1B2575C0000",
-      "avg_entropy": 0.172070,
+      "base": "0x223DC470000",
+      "avg_entropy": 0.172314,
       "max_entropy": 0.313767,
       "ascii_profile": ".."
     },
     {
-      "base": "0x1B2575D0000",
-      "avg_entropy": 3.245469,
-      "max_entropy": 3.725248,
-      "ascii_profile": "__"
-    },
-    {
-      "base": "0x1B2575E0000",
-      "avg_entropy": 3.189667,
-      "max_entropy": 3.189667,
-      "ascii_profile": "_"
-    },
-    {
-      "base": "0x1B2575F0000",
-      "avg_entropy": 0.746442,
-      "max_entropy": 1.251463,
-      "ascii_profile": ".."
-    },
-    {
-      "base": "0x1B257630000",
-      "avg_entropy": 1.013083,
-      "max_entropy": 1.013083,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x1B257670000",
-      "avg_entropy": 0.019122,
-      "max_entropy": 0.305948,
-      "ascii_profile": "................"
-    },
-    {
-      "base": "0x1B257680000",
-      "avg_entropy": 8.000000,
-      "max_entropy": 8.000000,
-      "ascii_profile": "################"
-    },
-    {
-      "base": "0x1B257690000",
-      "avg_entropy": 1.344069,
-      "max_entropy": 5.151555,
-      "ascii_profile": "_________...._.-__-_-_._......................._...."
-    },
-    {
-      "base": "0x1B257790000",
+      "base": "0x223DC480000",
       "avg_entropy": 3.951548,
       "max_entropy": 5.200423,
       "ascii_profile": "-----__-----------------___-__--__-__-------_---_-_-----._.____."
     },
     {
-      "base": "0x1B257860000",
-      "avg_entropy": 0.014334,
+      "base": "0x223DC550000",
+      "avg_entropy": 3.245756,
+      "max_entropy": 3.725822,
+      "ascii_profile": "__"
+    },
+    {
+      "base": "0x223DC560000",
+      "avg_entropy": 3.152878,
+      "max_entropy": 3.152878,
+      "ascii_profile": "_"
+    },
+    {
+      "base": "0x223DC570000",
+      "avg_entropy": 0.019122,
+      "max_entropy": 0.305948,
+      "ascii_profile": "................"
+    },
+    {
+      "base": "0x223DC580000",
+      "avg_entropy": 1.271939,
+      "max_entropy": 4.553294,
+      "ascii_profile": "_______....-_-_.____.........................."
+    },
+    {
+      "base": "0x223DC680000",
+      "avg_entropy": 0.688666,
+      "max_entropy": 1.224826,
+      "ascii_profile": ".."
+    },
+    {
+      "base": "0x223DC6C0000",
+      "avg_entropy": 1.014314,
+      "max_entropy": 1.014314,
+      "ascii_profile": "."
+    },
+    {
+      "base": "0x223DC700000",
+      "avg_entropy": 8.000000,
+      "max_entropy": 8.000000,
+      "ascii_profile": "################"
+    },
+    {
+      "base": "0x223DC710000",
+      "avg_entropy": 0.014336,
       "max_entropy": 0.121462,
       "ascii_profile": "................"
     },
     {
-      "base": "0x1B257870000",
+      "base": "0x223DC720000",
       "avg_entropy": 0.000000,
       "max_entropy": 0.000000,
       "ascii_profile": "........"
     },
     {
-      "base": "0x1B257880000",
-      "avg_entropy": 0.000000,
-      "max_entropy": 0.000000,
-      "ascii_profile": "................"
+      "base": "0x223DC730000",
+      "avg_entropy": 7.953945,
+      "max_entropy": 7.961328,
+      "ascii_profile": "################"
     },
     {
-      "base": "0x1B257890000",
-      "avg_entropy": 0.078210,
-      "max_entropy": 0.078210,
-      "ascii_profile": "."
+      "base": "0x223DC740000",
+      "avg_entropy": 7.954091,
+      "max_entropy": 7.959492,
+      "ascii_profile": "################"
     },
     {
-      "base": "0x1B2579E0000",
-      "avg_entropy": 1.803765,
-      "max_entropy": 5.144205,
-      "ascii_profile": "...._-"
+      "base": "0x223DC750000",
+      "avg_entropy": 7.953658,
+      "max_entropy": 7.963264,
+      "ascii_profile": "################"
     },
     {
-      "base": "0x7FF470250000",
-      "avg_entropy": 3.020361,
-      "max_entropy": 3.709583,
+      "base": "0x223DC7D0000",
+      "avg_entropy": 2.435692,
+      "max_entropy": 5.553317,
+      "ascii_profile": ".-..--."
+    },
+    {
+      "base": "0x7FF4084E0000",
+      "avg_entropy": 3.051961,
+      "max_entropy": 3.737637,
       "ascii_profile": ".____"
     },
     {
-      "base": "0x7FF572370000",
+      "base": "0x7FF50A600000",
       "avg_entropy": 0.000000,
       "max_entropy": 0.000000,
       "ascii_profile": "."
     },
     {
-      "base": "0x7FF572380000",
+      "base": "0x7FF50A610000",
       "avg_entropy": 0.003282,
       "max_entropy": 0.003282,
       "ascii_profile": "."
     },
     {
-      "base": "0x7FF572390000",
+      "base": "0x7FF50A620000",
       "avg_entropy": 0.400146,
       "max_entropy": 3.407196,
       "ascii_profile": "_..............._...............__."
     },
     {
-      "base": "0x7FF72F0F0000",
-      "avg_entropy": 0.981248,
-      "max_entropy": 0.981248,
+      "base": "0x7FF669E50000",
+      "avg_entropy": 1.046667,
+      "max_entropy": 1.046667,
       "ascii_profile": "."
     },
     {
-      "base": "0x7FF72F0F1000",
-      "avg_entropy": 5.686033,
-      "max_entropy": 6.353914,
-      "ascii_profile": "---===--=_"
+      "base": "0x7FF669E51000",
+      "avg_entropy": 5.819876,
+      "max_entropy": 6.253179,
+      "ascii_profile": "==----=-===---=-----------------=--=-----------------=--=-=-----"
     },
     {
-      "base": "0x7FF72F0FB000",
-      "avg_entropy": 0.198614,
-      "max_entropy": 0.198614,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FF72F0FC000",
-      "avg_entropy": 3.065053,
-      "max_entropy": 5.593766,
-      "ascii_profile": "--.._"
-    },
-    {
-      "base": "0x7FF72F101000",
-      "avg_entropy": 0.176590,
-      "max_entropy": 0.176590,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FF72F102000",
-      "avg_entropy": 5.111499,
-      "max_entropy": 5.111499,
-      "ascii_profile": "-"
-    },
-    {
-      "base": "0x7FF72F103000",
-      "avg_entropy": 0.000000,
-      "max_entropy": 0.000000,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FF72F104000",
-      "avg_entropy": 4.544289,
-      "max_entropy": 5.912890,
-      "ascii_profile": "_..-----------------.---.-------_-..----------._"
-    },
-    {
-      "base": "0x7FFDDB2F0000",
-      "avg_entropy": 0.795663,
-      "max_entropy": 0.795663,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFDDB2F1000",
-      "avg_entropy": 5.919833,
-      "max_entropy": 6.421570,
-      "ascii_profile": "---=====-=-=---------=-=--=---=-==-=-------=--==---===----====--"
-    },
-    {
-      "base": "0x7FFDDB476000",
-      "avg_entropy": 2.056620,
-      "max_entropy": 3.580442,
+      "base": "0x7FF669F26000",
+      "avg_entropy": 1.937178,
+      "max_entropy": 3.095193,
       "ascii_profile": "__.."
     },
     {
-      "base": "0x7FFDDB47A000",
-      "avg_entropy": 0.000000,
-      "max_entropy": 0.000000,
+      "base": "0x7FF669F2A000",
+      "avg_entropy": 4.575722,
+      "max_entropy": 5.657596,
+      "ascii_profile": "-------___-_-___--_-----------_-_-------------."
+    },
+    {
+      "base": "0x7FF669F59000",
+      "avg_entropy": 0.316948,
+      "max_entropy": 0.316948,
       "ascii_profile": "."
     },
     {
-      "base": "0x7FFDDB47B000",
-      "avg_entropy": 4.982726,
-      "max_entropy": 7.908730,
-      "ascii_profile": "----_-_##===-=======#-.__-_-_--------________------------------."
-    },
-    {
-      "base": "0x7FFDDB50A000",
-      "avg_entropy": 0.168343,
-      "max_entropy": 0.168343,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFDDB50B000",
-      "avg_entropy": 4.906507,
-      "max_entropy": 6.443026,
-      "ascii_profile": "--------==----------------------------------------------------_-"
-    },
-    {
-      "base": "0x7FFDDB57B000",
-      "avg_entropy": 0.000000,
-      "max_entropy": 0.000000,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFDDB57C000",
-      "avg_entropy": 4.994309,
-      "max_entropy": 5.439930,
-      "ascii_profile": "---"
-    },
-    {
-      "base": "0x7FFDE9060000",
-      "avg_entropy": 0.742367,
-      "max_entropy": 0.742367,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFDE9061000",
-      "avg_entropy": 5.491253,
-      "max_entropy": 6.085009,
-      "ascii_profile": "=-==--=--."
-    },
-    {
-      "base": "0x7FFDE906B000",
-      "avg_entropy": 0.193946,
-      "max_entropy": 0.193946,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFDE906C000",
-      "avg_entropy": 3.565485,
-      "max_entropy": 4.559955,
-      "ascii_profile": "-__"
-    },
-    {
-      "base": "0x7FFDE906F000",
-      "avg_entropy": 0.267435,
-      "max_entropy": 0.267435,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFDE9070000",
-      "avg_entropy": 3.810386,
-      "max_entropy": 5.175945,
-      "ascii_profile": "-.-"
-    },
-    {
-      "base": "0x7FFDE9073000",
-      "avg_entropy": 0.000000,
-      "max_entropy": 0.000000,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFDE9074000",
-      "avg_entropy": 0.704260,
-      "max_entropy": 1.216979,
-      "ascii_profile": ".."
-    },
-    {
-      "base": "0x7FFDE9080000",
-      "avg_entropy": 0.736551,
-      "max_entropy": 0.736551,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFDE9081000",
-      "avg_entropy": 5.837051,
-      "max_entropy": 6.243040,
-      "ascii_profile": "==---===-------------=======---"
-    },
-    {
-      "base": "0x7FFDE90A0000",
-      "avg_entropy": 0.068137,
-      "max_entropy": 0.068137,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFDE90A1000",
-      "avg_entropy": 3.957786,
-      "max_entropy": 4.686565,
-      "ascii_profile": "---__"
-    },
-    {
-      "base": "0x7FFDE90A6000",
-      "avg_entropy": 0.184534,
-      "max_entropy": 0.184534,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFDE90A7000",
-      "avg_entropy": 3.488541,
-      "max_entropy": 4.250599,
+      "base": "0x7FF669F5A000",
+      "avg_entropy": 3.942911,
+      "max_entropy": 4.776687,
       "ascii_profile": "-_"
     },
     {
-      "base": "0x7FFDE90A9000",
+      "base": "0x7FF669F5C000",
       "avg_entropy": 0.000000,
       "max_entropy": 0.000000,
       "ascii_profile": "."
     },
     {
-      "base": "0x7FFDE90AA000",
-      "avg_entropy": 0.160047,
-      "max_entropy": 0.160047,
+      "base": "0x7FF669F5D000",
+      "avg_entropy": 5.064753,
+      "max_entropy": 5.967974,
+      "ascii_profile": "_-_.---------------------------------------_-_.----------------_"
+    },
+    {
+      "base": "0x7FF9D5220000",
+      "avg_entropy": 0.885473,
+      "max_entropy": 0.885473,
       "ascii_profile": "."
     },
     {
-      "base": "0x7FFE06D40000",
-      "avg_entropy": 0.873652,
-      "max_entropy": 0.873652,
+      "base": "0x7FF9D5221000",
+      "avg_entropy": 5.191279,
+      "max_entropy": 5.927331,
+      "ascii_profile": "--_-"
+    },
+    {
+      "base": "0x7FF9D5225000",
+      "avg_entropy": 4.216200,
+      "max_entropy": 5.095864,
+      "ascii_profile": "-------."
+    },
+    {
+      "base": "0x7FF9D522D000",
+      "avg_entropy": 0.045450,
+      "max_entropy": 0.045450,
       "ascii_profile": "."
     },
     {
-      "base": "0x7FFE06D41000",
+      "base": "0x7FF9D522E000",
+      "avg_entropy": 0.780305,
+      "max_entropy": 1.643926,
+      "ascii_profile": "...."
+    },
+    {
+      "base": "0x7FF9D6CC0000",
+      "avg_entropy": 0.874324,
+      "max_entropy": 0.874324,
+      "ascii_profile": "."
+    },
+    {
+      "base": "0x7FF9D6CC1000",
       "avg_entropy": 5.152504,
       "max_entropy": 5.926831,
       "ascii_profile": "---"
     },
     {
-      "base": "0x7FFE06D44000",
-      "avg_entropy": 3.096640,
+      "base": "0x7FF9D6CC4000",
+      "avg_entropy": 3.099735,
       "max_entropy": 4.556960,
       "ascii_profile": "_-."
     },
     {
-      "base": "0x7FFE06D47000",
+      "base": "0x7FF9D6CC7000",
       "avg_entropy": 0.047754,
       "max_entropy": 0.047754,
       "ascii_profile": "."
     },
     {
-      "base": "0x7FFE06D48000",
-      "avg_entropy": 0.564313,
+      "base": "0x7FF9D6CC8000",
+      "avg_entropy": 0.564018,
       "max_entropy": 1.104908,
       "ascii_profile": "...."
     },
     {
-      "base": "0x7FFE07680000",
-      "avg_entropy": 1.010132,
-      "max_entropy": 1.010132,
+      "base": "0x7FF9D75C0000",
+      "avg_entropy": 0.933120,
+      "max_entropy": 0.933120,
       "ascii_profile": "."
     },
     {
-      "base": "0x7FFE07681000",
-      "avg_entropy": 6.036866,
-      "max_entropy": 6.430613,
-      "ascii_profile": "=============--==---======-_==-=---===-=====================-==-"
-    },
-    {
-      "base": "0x7FFE077B2000",
-      "avg_entropy": 4.199578,
-      "max_entropy": 5.742969,
-      "ascii_profile": "______________-____-____-____-_-------_----------------_-------_"
-    },
-    {
-      "base": "0x7FFE07935000",
-      "avg_entropy": 1.345492,
-      "max_entropy": 4.141349,
-      "ascii_profile": "-...."
-    },
-    {
-      "base": "0x7FFE0793A000",
-      "avg_entropy": 5.241443,
-      "max_entropy": 5.650261,
-      "ascii_profile": "----------------._.-----------------------------------------"
-    },
-    {
-      "base": "0x7FFE07980000",
-      "avg_entropy": 0.937775,
-      "max_entropy": 0.937775,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFE07981000",
-      "avg_entropy": 5.886156,
-      "max_entropy": 6.285372,
-      "ascii_profile": "========-=====-====----==."
-    },
-    {
-      "base": "0x7FFE0799B000",
-      "avg_entropy": 4.329781,
-      "max_entropy": 5.254134,
-      "ascii_profile": "_----_"
-    },
-    {
-      "base": "0x7FFE079A1000",
-      "avg_entropy": 0.394509,
-      "max_entropy": 0.394509,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFE079A2000",
-      "avg_entropy": 1.870715,
-      "max_entropy": 5.121790,
-      "ascii_profile": "-.._."
-    },
-    {
-      "base": "0x7FFE079B0000",
-      "avg_entropy": 0.932632,
-      "max_entropy": 0.932632,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFE079B1000",
+      "base": "0x7FF9D75C1000",
       "avg_entropy": 6.093174,
       "max_entropy": 6.584514,
       "ascii_profile": "=======-====-==================---__=========================-=-"
     },
     {
-      "base": "0x7FFE07A65000",
-      "avg_entropy": 4.954405,
+      "base": "0x7FF9D7675000",
+      "avg_entropy": 4.954182,
       "max_entropy": 7.377973,
       "ascii_profile": "-__-----_==#-#==#=--=____==-=------------------==---_----."
     },
     {
-      "base": "0x7FFE07A9F000",
-      "avg_entropy": 1.533612,
-      "max_entropy": 2.705971,
+      "base": "0x7FF9D76AF000",
+      "avg_entropy": 1.523993,
+      "max_entropy": 2.694501,
       "ascii_profile": "_.."
     },
     {
-      "base": "0x7FFE07AA2000",
+      "base": "0x7FF9D76B2000",
       "avg_entropy": 4.864999,
       "max_entropy": 5.562572,
       "ascii_profile": "-----------_.-"
     },
     {
-      "base": "0x7FFE07D80000",
-      "avg_entropy": 0.909069,
-      "max_entropy": 0.909069,
+      "base": "0x7FF9D76C0000",
+      "avg_entropy": 0.937471,
+      "max_entropy": 0.937471,
       "ascii_profile": "."
     },
     {
-      "base": "0x7FFE07D81000",
+      "base": "0x7FF9D76C1000",
+      "avg_entropy": 5.886156,
+      "max_entropy": 6.285372,
+      "ascii_profile": "========-=====-====----==."
+    },
+    {
+      "base": "0x7FF9D76DB000",
+      "avg_entropy": 4.331543,
+      "max_entropy": 5.254134,
+      "ascii_profile": "_----_"
+    },
+    {
+      "base": "0x7FF9D76E1000",
+      "avg_entropy": 0.397321,
+      "max_entropy": 0.397321,
+      "ascii_profile": "."
+    },
+    {
+      "base": "0x7FF9D76E2000",
+      "avg_entropy": 1.870715,
+      "max_entropy": 5.121790,
+      "ascii_profile": "-.._."
+    },
+    {
+      "base": "0x7FF9D77E0000",
+      "avg_entropy": 0.910250,
+      "max_entropy": 0.910250,
+      "ascii_profile": "."
+    },
+    {
+      "base": "0x7FF9D77E1000",
       "avg_entropy": 5.522412,
       "max_entropy": 6.424295,
       "ascii_profile": "==-======-======-==-===-...--_.._---===============-=====-=====-"
     },
     {
-      "base": "0x7FFE07DE5000",
-      "avg_entropy": 5.637325,
+      "base": "0x7FF9D7845000",
+      "avg_entropy": 5.633528,
       "max_entropy": 8.000000,
       "ascii_profile": "__---_-=##==##==-----_"
     },
     {
-      "base": "0x7FFE07DFB000",
-      "avg_entropy": 1.013511,
-      "max_entropy": 1.013511,
+      "base": "0x7FF9D785B000",
+      "avg_entropy": 1.018274,
+      "max_entropy": 1.018274,
       "ascii_profile": "."
     },
     {
-      "base": "0x7FFE07DFC000",
+      "base": "0x7FF9D785C000",
       "avg_entropy": 3.410737,
       "max_entropy": 5.745117,
       "ascii_profile": "---.._"
     },
     {
-      "base": "0x7FFE08970000",
-      "avg_entropy": 0.995770,
-      "max_entropy": 0.995770,
+      "base": "0x7FF9D7870000",
+      "avg_entropy": 1.011938,
+      "max_entropy": 1.011938,
       "ascii_profile": "."
     },
     {
-      "base": "0x7FFE08971000",
+      "base": "0x7FF9D7871000",
+      "avg_entropy": 6.036866,
+      "max_entropy": 6.430613,
+      "ascii_profile": "=============--==---======-_==-=---===-=====================-==-"
+    },
+    {
+      "base": "0x7FF9D79A2000",
+      "avg_entropy": 4.198793,
+      "max_entropy": 5.742969,
+      "ascii_profile": "______________-____-____-____-_-------_----------------_-------_"
+    },
+    {
+      "base": "0x7FF9D7B25000",
+      "avg_entropy": 1.354646,
+      "max_entropy": 4.153769,
+      "ascii_profile": "-...."
+    },
+    {
+      "base": "0x7FF9D7B2A000",
+      "avg_entropy": 5.241497,
+      "max_entropy": 5.650261,
+      "ascii_profile": "----------------._.-----------------------------------------"
+    },
+    {
+      "base": "0x7FF9D7CD0000",
+      "avg_entropy": 0.995978,
+      "max_entropy": 0.995978,
+      "ascii_profile": "."
+    },
+    {
+      "base": "0x7FF9D7CD1000",
       "avg_entropy": 6.065943,
       "max_entropy": 6.489885,
       "ascii_profile": "=============-=-==-==================--===-=-====---====-=-====_"
     },
     {
-      "base": "0x7FFE089D8000",
-      "avg_entropy": 4.142724,
+      "base": "0x7FF9D7D38000",
+      "avg_entropy": 4.152962,
       "max_entropy": 7.954807,
       "ascii_profile": "____________--__-__--_._--=#------------_"
     },
     {
-      "base": "0x7FFE08A01000",
-      "avg_entropy": 2.127457,
-      "max_entropy": 2.127457,
+      "base": "0x7FF9D7D61000",
+      "avg_entropy": 2.140689,
+      "max_entropy": 2.140689,
       "ascii_profile": "_"
     },
     {
-      "base": "0x7FFE08A02000",
+      "base": "0x7FF9D7D62000",
       "avg_entropy": 0.539333,
       "max_entropy": 0.539333,
       "ascii_profile": "."
     },
     {
-      "base": "0x7FFE08A03000",
-      "avg_entropy": 0.631750,
-      "max_entropy": 0.938429,
+      "base": "0x7FF9D7D63000",
+      "avg_entropy": 0.636293,
+      "max_entropy": 0.945313,
       "ascii_profile": ".."
     },
     {
-      "base": "0x7FFE08A05000",
-      "avg_entropy": 3.880426,
+      "base": "0x7FF9D7D65000",
+      "avg_entropy": 3.880275,
       "max_entropy": 5.629255,
       "ascii_profile": "----_.-.-_"
     },
     {
-      "base": "0x7FFE09780000",
-      "avg_entropy": 1.013508,
-      "max_entropy": 1.013508,
+      "base": "0x7FF9D7DD0000",
+      "avg_entropy": 0.944307,
+      "max_entropy": 0.944307,
       "ascii_profile": "."
     },
     {
-      "base": "0x7FFE09781000",
-      "avg_entropy": 6.096534,
-      "max_entropy": 6.373643,
-      "ascii_profile": "-=============-==============-====-===========-=========-=--=-=-"
-    },
-    {
-      "base": "0x7FFE0985D000",
-      "avg_entropy": 4.230361,
-      "max_entropy": 5.561475,
-      "ascii_profile": "--_.____..__---___------------------------_"
-    },
-    {
-      "base": "0x7FFE09888000",
-      "avg_entropy": 0.962372,
-      "max_entropy": 1.854655,
-      "ascii_profile": ".."
-    },
-    {
-      "base": "0x7FFE0988A000",
-      "avg_entropy": 4.470571,
-      "max_entropy": 5.653471,
-      "ascii_profile": "------------.._____.-_"
-    },
-    {
-      "base": "0x7FFE09A20000",
-      "avg_entropy": 0.959584,
-      "max_entropy": 0.959584,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFE09A21000",
-      "avg_entropy": 5.921731,
-      "max_entropy": 6.466940,
-      "ascii_profile": "==========-==----=_=-=======--_--=====-=========----===========."
-    },
-    {
-      "base": "0x7FFE09AA2000",
-      "avg_entropy": 4.817366,
-      "max_entropy": 6.230567,
-      "ascii_profile": "__---------=---=--------------=-----------__--------."
-    },
-    {
-      "base": "0x7FFE09AD7000",
-      "avg_entropy": 0.799824,
-      "max_entropy": 1.599649,
-      "ascii_profile": ".."
-    },
-    {
-      "base": "0x7FFE09AD9000",
-      "avg_entropy": 3.805996,
-      "max_entropy": 5.648350,
-      "ascii_profile": "-----_.._"
-    },
-    {
-      "base": "0x7FFE09C50000",
-      "avg_entropy": 0.990083,
-      "max_entropy": 0.990083,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFE09C51000",
-      "avg_entropy": 5.933328,
-      "max_entropy": 6.382062,
-      "ascii_profile": "==-====-====---=--=-=========_--======-------=====-==-=-====--=."
-    },
-    {
-      "base": "0x7FFE09CBB000",
-      "avg_entropy": 4.008225,
-      "max_entropy": 6.199142,
-      "ascii_profile": "________________---__-__--_.____------------=-----_----."
-    },
-    {
-      "base": "0x7FFE09CF3000",
-      "avg_entropy": 1.712765,
-      "max_entropy": 1.712765,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFE09CF4000",
-      "avg_entropy": 0.541914,
-      "max_entropy": 0.541914,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFE09CF5000",
-      "avg_entropy": 0.442234,
-      "max_entropy": 0.443863,
-      "ascii_profile": ".."
-    },
-    {
-      "base": "0x7FFE09CF7000",
-      "avg_entropy": 0.000000,
-      "max_entropy": 0.000000,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFE09CF8000",
-      "avg_entropy": 4.102094,
-      "max_entropy": 5.688265,
-      "ascii_profile": "----...--"
-    },
-    {
-      "base": "0x7FFE09D10000",
-      "avg_entropy": 0.943065,
-      "max_entropy": 0.943065,
-      "ascii_profile": "."
-    },
-    {
-      "base": "0x7FFE09D11000",
+      "base": "0x7FF9D7DD1000",
       "avg_entropy": 6.172547,
       "max_entropy": 6.511689,
       "ascii_profile": "-====-=====================-===-========-==================--=-_"
     },
     {
-      "base": "0x7FFE09D86000",
-      "avg_entropy": 5.168733,
+      "base": "0x7FF9D7E46000",
+      "avg_entropy": 5.169160,
       "max_entropy": 7.463670,
       "ascii_profile": "_------=#===-------=-----"
     },
     {
-      "base": "0x7FFE09D9F000",
-      "avg_entropy": 3.327149,
-      "max_entropy": 4.517336,
+      "base": "0x7FF9D7E5F000",
+      "avg_entropy": 3.321667,
+      "max_entropy": 4.503045,
       "ascii_profile": "_-"
     },
     {
-      "base": "0x7FFE09DA1000",
+      "base": "0x7FF9D7E61000",
       "avg_entropy": 5.834865,
       "max_entropy": 6.814159,
       "ascii_profile": "--="
     },
     {
-      "base": "0x7FFE09DA4000",
-      "avg_entropy": 1.707919,
-      "max_entropy": 3.296460,
+      "base": "0x7FF9D7E64000",
+      "avg_entropy": 1.706381,
+      "max_entropy": 3.295152,
       "ascii_profile": "_."
     },
     {
-      "base": "0x7FFE09DA6000",
+      "base": "0x7FF9D7E66000",
       "avg_entropy": 0.000000,
       "max_entropy": 0.000000,
       "ascii_profile": "."
     },
     {
-      "base": "0x7FFE09DA7000",
+      "base": "0x7FF9D7E67000",
       "avg_entropy": 3.940512,
       "max_entropy": 5.588306,
       "ascii_profile": "----_._"
     },
     {
-      "base": "0x7FFE09DF0000",
-      "avg_entropy": 1.002997,
-      "max_entropy": 1.002997,
+      "base": "0x7FF9D8070000",
+      "avg_entropy": 1.013997,
+      "max_entropy": 1.013997,
       "ascii_profile": "."
     },
     {
-      "base": "0x7FFE09DF1000",
+      "base": "0x7FF9D8071000",
+      "avg_entropy": 6.096534,
+      "max_entropy": 6.373643,
+      "ascii_profile": "-=============-==============-====-===========-=========-=--=-=-"
+    },
+    {
+      "base": "0x7FF9D814D000",
+      "avg_entropy": 4.231776,
+      "max_entropy": 5.561475,
+      "ascii_profile": "--_.____..__---___------------------------_"
+    },
+    {
+      "base": "0x7FF9D8178000",
+      "avg_entropy": 0.965100,
+      "max_entropy": 1.860111,
+      "ascii_profile": ".."
+    },
+    {
+      "base": "0x7FF9D817A000",
+      "avg_entropy": 4.472169,
+      "max_entropy": 5.653471,
+      "ascii_profile": "------------.._____.-_"
+    },
+    {
+      "base": "0x7FF9D94B0000",
+      "avg_entropy": 0.990964,
+      "max_entropy": 0.990964,
+      "ascii_profile": "."
+    },
+    {
+      "base": "0x7FF9D94B1000",
+      "avg_entropy": 5.933328,
+      "max_entropy": 6.382062,
+      "ascii_profile": "==-====-====---=--=-=========_--======-------=====-==-=-====--=."
+    },
+    {
+      "base": "0x7FF9D951B000",
+      "avg_entropy": 4.007372,
+      "max_entropy": 6.199142,
+      "ascii_profile": "________________---__-__--_.____------------=-----_----."
+    },
+    {
+      "base": "0x7FF9D9553000",
+      "avg_entropy": 1.704719,
+      "max_entropy": 1.704719,
+      "ascii_profile": "."
+    },
+    {
+      "base": "0x7FF9D9554000",
+      "avg_entropy": 0.541914,
+      "max_entropy": 0.541914,
+      "ascii_profile": "."
+    },
+    {
+      "base": "0x7FF9D9555000",
+      "avg_entropy": 0.442625,
+      "max_entropy": 0.444644,
+      "ascii_profile": ".."
+    },
+    {
+      "base": "0x7FF9D9557000",
+      "avg_entropy": 0.000000,
+      "max_entropy": 0.000000,
+      "ascii_profile": "."
+    },
+    {
+      "base": "0x7FF9D9558000",
+      "avg_entropy": 4.102094,
+      "max_entropy": 5.688265,
+      "ascii_profile": "----...--"
+    },
+    {
+      "base": "0x7FF9D9B10000",
+      "avg_entropy": 0.959803,
+      "max_entropy": 0.959803,
+      "ascii_profile": "."
+    },
+    {
+      "base": "0x7FF9D9B11000",
+      "avg_entropy": 5.921731,
+      "max_entropy": 6.466940,
+      "ascii_profile": "==========-==----=_=-=======--_--=====-=========----===========."
+    },
+    {
+      "base": "0x7FF9D9B92000",
+      "avg_entropy": 4.817543,
+      "max_entropy": 6.230567,
+      "ascii_profile": "__---------=---=--------------=-----------__--------."
+    },
+    {
+      "base": "0x7FF9D9BC7000",
+      "avg_entropy": 0.781732,
+      "max_entropy": 1.563464,
+      "ascii_profile": ".."
+    },
+    {
+      "base": "0x7FF9D9BC9000",
+      "avg_entropy": 3.806130,
+      "max_entropy": 5.648350,
+      "ascii_profile": "-----_.._"
+    },
+    {
+      "base": "0x7FF9D9CB0000",
+      "avg_entropy": 1.002813,
+      "max_entropy": 1.002813,
+      "ascii_profile": "."
+    },
+    {
+      "base": "0x7FF9D9CB1000",
       "avg_entropy": 6.168643,
       "max_entropy": 6.559010,
       "ascii_profile": "=================-=-===============-==========================-."
     },
     {
-      "base": "0x7FFE09F0D000",
-      "avg_entropy": 5.123575,
+      "base": "0x7FF9D9DCD000",
+      "avg_entropy": 5.123037,
       "max_entropy": 7.974998,
       "ascii_profile": "_----_----_-------------=###--=-----------_--------=-----------."
     },
     {
-      "base": "0x7FFE09F56000",
-      "avg_entropy": 3.055899,
-      "max_entropy": 3.055899,
+      "base": "0x7FF9D9E16000",
+      "avg_entropy": 3.063654,
+      "max_entropy": 3.063654,
       "ascii_profile": "_"
     },
     {
-      "base": "0x7FFE09F57000",
+      "base": "0x7FF9D9E17000",
       "avg_entropy": 5.856473,
       "max_entropy": 6.092710,
       "ascii_profile": "=-"
     },
     {
-      "base": "0x7FFE09F59000",
-      "avg_entropy": 1.054979,
+      "base": "0x7FF9D9E19000",
+      "avg_entropy": 1.044565,
       "max_entropy": 3.594396,
       "ascii_profile": "__......."
     },
     {
-      "base": "0x7FFE09F62000",
+      "base": "0x7FF9D9E22000",
       "avg_entropy": 3.362515,
       "max_entropy": 5.665721,
       "ascii_profile": "-------_..______________________________________________________"
@@ -780,12 +666,12 @@
   ],
   "behavior": [
   ],
-  "findings_count": 128,
+  "findings_count": 109,
   "findings": [
     {
-      "base": "0x1B257860000",
+      "base": "0x223DC710000",
       "size": 65536,
-      "alloc_base": "0x1B257860000",
+      "alloc_base": "0x223DC710000",
       "type": "PRIVATE",
       "protect": "PAGE_EXECUTE_READWRITE",
       "alloc_protect": "PAGE_EXECUTE_READWRITE",
@@ -799,9 +685,41 @@
       ]
     },
     {
-      "base": "0x1B257670000",
+      "base": "0x223DC730000",
       "size": 65536,
-      "alloc_base": "0x1B257670000",
+      "alloc_base": "0x223DC730000",
+      "type": "PRIVATE",
+      "protect": "PAGE_EXECUTE_READ",
+      "alloc_protect": "PAGE_READWRITE",
+      "severity_score": 95,
+      "severity_label": "CRIT",
+      "flags": ["WRITE_THEN_FLIP", "UNBACKED_EXEC", "HIGH_ENTROPY_EXEC"],
+      "reasons": [
+        "Write-then-flip: allocated writable, currently executable (+35)",
+        "Executable memory not backed by a disk image (+25)",
+        "Executable region with high Shannon entropy (avg 7.95, max 7.96 >= 7.20, possible packed/encrypted code) (+35)"
+      ]
+    },
+    {
+      "base": "0x223DC740000",
+      "size": 65536,
+      "alloc_base": "0x223DC740000",
+      "type": "PRIVATE",
+      "protect": "PAGE_EXECUTE_READ",
+      "alloc_protect": "PAGE_READWRITE",
+      "severity_score": 95,
+      "severity_label": "CRIT",
+      "flags": ["WRITE_THEN_FLIP", "UNBACKED_EXEC", "HIGH_ENTROPY_EXEC"],
+      "reasons": [
+        "Write-then-flip: allocated writable, currently executable (+35)",
+        "Executable memory not backed by a disk image (+25)",
+        "Executable region with high Shannon entropy (avg 7.95, max 7.96 >= 7.20, possible packed/encrypted code) (+35)"
+      ]
+    },
+    {
+      "base": "0x223DC570000",
+      "size": 65536,
+      "alloc_base": "0x223DC570000",
       "type": "PRIVATE",
       "protect": "PAGE_EXECUTE_READ",
       "alloc_protect": "PAGE_READWRITE",
@@ -810,27 +728,14 @@
       "flags": ["WRITE_THEN_FLIP", "UNBACKED_EXEC"],
       "reasons": [
         "Write-then-flip: allocated writable, currently executable (+35)",
-        "Executable memory not backed by a disk image (+25)"
+        "Executable memory not backed by a disk image (+25)",
+        "Contextual note: Allocation exhibits pattern typical of runtime JIT engines (.NET/CLR, JVM, V8); confidence adjusted"
       ]
     },
     {
-      "base": "0x1B257880000",
+      "base": "0x223DC700000",
       "size": 65536,
-      "alloc_base": "0x1B257880000",
-      "type": "PRIVATE",
-      "protect": "PAGE_EXECUTE_READ",
-      "alloc_protect": "PAGE_EXECUTE_READ",
-      "severity_score": 25,
-      "severity_label": "MED",
-      "flags": ["UNBACKED_EXEC"],
-      "reasons": [
-        "Executable memory not backed by a disk image (+25)"
-      ]
-    },
-    {
-      "base": "0x1B257680000",
-      "size": 65536,
-      "alloc_base": "0x1B257680000",
+      "alloc_base": "0x223DC700000",
       "type": "PRIVATE",
       "protect": "PAGE_READWRITE",
       "alloc_protect": "PAGE_READWRITE",
@@ -839,6 +744,20 @@
       "flags": ["HIGH_ENTROPY_PRIVATE"],
       "reasons": [
         "Private non-executable buffer >= 16KB with high Shannon entropy (avg 8.00 >= 7.40, possible encrypted payload or blob) (+20)"
+      ]
+    },
+    {
+      "base": "0x223DC750000",
+      "size": 65536,
+      "alloc_base": "0x223DC750000",
+      "type": "PRIVATE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_READWRITE",
+      "severity_score": 20,
+      "severity_label": "LOW",
+      "flags": ["HIGH_ENTROPY_PRIVATE"],
+      "reasons": [
+        "Private non-executable buffer >= 16KB with high Shannon entropy (avg 7.95 >= 7.40, possible encrypted payload or blob) (+20)"
       ]
     },
     {
@@ -852,12 +771,13 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x7FFE1000",
+      "base": "0x7FFEA000",
       "size": 4096,
-      "alloc_base": "0x7FFE1000",
+      "alloc_base": "0x7FFEA000",
       "type": "PRIVATE",
       "protect": "PAGE_READONLY",
       "alloc_protect": "PAGE_READONLY",
@@ -865,12 +785,13 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x427AA1D000",
+      "base": "0x6002BCF000",
       "size": 36864,
-      "alloc_base": "0x427AA00000",
+      "alloc_base": "0x6002A00000",
       "type": "PRIVATE",
       "protect": "PAGE_READWRITE",
       "alloc_protect": "PAGE_READWRITE",
@@ -878,12 +799,13 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x427ADFC000",
-      "size": 16384,
-      "alloc_base": "0x427AC00000",
+      "base": "0x6002DFD000",
+      "size": 12288,
+      "alloc_base": "0x6002C00000",
       "type": "PRIVATE",
       "protect": "PAGE_READWRITE",
       "alloc_protect": "PAGE_READWRITE",
@@ -891,12 +813,13 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x427AFFE000",
+      "base": "0x6002FFE000",
       "size": 8192,
-      "alloc_base": "0x427AE00000",
+      "alloc_base": "0x6002E00000",
       "type": "PRIVATE",
       "protect": "PAGE_READWRITE",
       "alloc_protect": "PAGE_READWRITE",
@@ -904,12 +827,13 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x427B1FE000",
+      "base": "0x60031FE000",
       "size": 8192,
-      "alloc_base": "0x427B000000",
+      "alloc_base": "0x6003000000",
       "type": "PRIVATE",
       "protect": "PAGE_READWRITE",
       "alloc_protect": "PAGE_READWRITE",
@@ -917,12 +841,13 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x427B3FE000",
+      "base": "0x60033FE000",
       "size": 8192,
-      "alloc_base": "0x427B200000",
+      "alloc_base": "0x6003200000",
       "type": "PRIVATE",
       "protect": "PAGE_READWRITE",
       "alloc_protect": "PAGE_READWRITE",
@@ -930,12 +855,13 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x1B257560000",
+      "base": "0x223DC410000",
       "size": 65536,
-      "alloc_base": "0x1B257560000",
+      "alloc_base": "0x223DC410000",
       "type": "MAPPED",
       "protect": "PAGE_READWRITE",
       "alloc_protect": "PAGE_READWRITE",
@@ -943,12 +869,13 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x1B257570000",
+      "base": "0x223DC420000",
       "size": 8192,
-      "alloc_base": "0x1B257570000",
+      "alloc_base": "0x223DC420000",
       "type": "MAPPED",
       "protect": "PAGE_READONLY",
       "alloc_protect": "PAGE_READONLY",
@@ -956,12 +883,13 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x1B257580000",
+      "base": "0x223DC430000",
       "size": 118784,
-      "alloc_base": "0x1B257580000",
+      "alloc_base": "0x223DC430000",
       "type": "MAPPED",
       "protect": "PAGE_READONLY",
       "alloc_protect": "PAGE_READONLY",
@@ -969,12 +897,13 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x1B2575A0000",
+      "base": "0x223DC450000",
       "size": 16384,
-      "alloc_base": "0x1B2575A0000",
+      "alloc_base": "0x223DC450000",
       "type": "MAPPED",
       "protect": "PAGE_READONLY",
       "alloc_protect": "PAGE_READONLY",
@@ -982,12 +911,13 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x1B2575B0000",
+      "base": "0x223DC460000",
       "size": 4096,
-      "alloc_base": "0x1B2575B0000",
+      "alloc_base": "0x223DC460000",
       "type": "MAPPED",
       "protect": "PAGE_READONLY",
       "alloc_protect": "PAGE_READONLY",
@@ -995,12 +925,13 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x1B2575C0000",
+      "base": "0x223DC470000",
       "size": 8192,
-      "alloc_base": "0x1B2575C0000",
+      "alloc_base": "0x223DC470000",
       "type": "PRIVATE",
       "protect": "PAGE_READWRITE",
       "alloc_protect": "PAGE_READWRITE",
@@ -1008,77 +939,13 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x1B2575D0000",
-      "size": 8192,
-      "alloc_base": "0x1B2575D0000",
-      "type": "MAPPED",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_READONLY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x1B2575E0000",
-      "size": 4096,
-      "alloc_base": "0x1B2575E0000",
-      "type": "MAPPED",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_READONLY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x1B2575F0000",
-      "size": 8192,
-      "alloc_base": "0x1B2575F0000",
-      "type": "PRIVATE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_READWRITE",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x1B257630000",
-      "size": 4096,
-      "alloc_base": "0x1B257630000",
-      "type": "PRIVATE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_READWRITE",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x1B257690000",
-      "size": 212992,
-      "alloc_base": "0x1B257690000",
-      "type": "PRIVATE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_READWRITE",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x1B257790000",
+      "base": "0x223DC480000",
       "size": 823296,
-      "alloc_base": "0x1B257790000",
+      "alloc_base": "0x223DC480000",
       "type": "MAPPED",
       "protect": "PAGE_READONLY",
       "alloc_protect": "PAGE_READONLY",
@@ -1086,12 +953,83 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x1B257870000",
+      "base": "0x223DC550000",
+      "size": 8192,
+      "alloc_base": "0x223DC550000",
+      "type": "MAPPED",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_READONLY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x223DC560000",
+      "size": 4096,
+      "alloc_base": "0x223DC560000",
+      "type": "MAPPED",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_READONLY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x223DC580000",
+      "size": 188416,
+      "alloc_base": "0x223DC580000",
+      "type": "PRIVATE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_READWRITE",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x223DC680000",
+      "size": 8192,
+      "alloc_base": "0x223DC680000",
+      "type": "PRIVATE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_READWRITE",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x223DC6C0000",
+      "size": 4096,
+      "alloc_base": "0x223DC6C0000",
+      "type": "PRIVATE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_READWRITE",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x223DC720000",
       "size": 32768,
-      "alloc_base": "0x1B257870000",
+      "alloc_base": "0x223DC720000",
       "type": "PRIVATE",
       "protect": "PAGE_READWRITE",
       "alloc_protect": "PAGE_READWRITE",
@@ -1099,1273 +1037,83 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x1B257890000",
-      "size": 4096,
-      "alloc_base": "0x1B257890000",
-      "type": "MAPPED",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_READWRITE",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x1B2579E0000",
-      "size": 24576,
-      "alloc_base": "0x1B2579E0000",
-      "type": "PRIVATE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_READWRITE",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FF470250000",
-      "size": 20480,
-      "alloc_base": "0x7FF470250000",
-      "type": "MAPPED",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_READONLY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FF572370000",
-      "size": 4096,
-      "alloc_base": "0x7FF570370000",
-      "type": "PRIVATE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_READWRITE",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FF572380000",
-      "size": 4096,
-      "alloc_base": "0x7FF572380000",
-      "type": "MAPPED",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_READONLY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FF572390000",
-      "size": 143360,
-      "alloc_base": "0x7FF572390000",
-      "type": "MAPPED",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_READONLY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FF72F0F0000",
-      "size": 4096,
-      "alloc_base": "0x7FF72F0F0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FF72F0F1000",
-      "size": 40960,
-      "alloc_base": "0x7FF72F0F0000",
-      "type": "IMAGE",
-      "protect": "PAGE_EXECUTE_READ",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FF72F0FB000",
-      "size": 4096,
-      "alloc_base": "0x7FF72F0F0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FF72F0FC000",
-      "size": 20480,
-      "alloc_base": "0x7FF72F0F0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FF72F101000",
-      "size": 4096,
-      "alloc_base": "0x7FF72F0F0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FF72F102000",
-      "size": 4096,
-      "alloc_base": "0x7FF72F0F0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FF72F103000",
-      "size": 4096,
-      "alloc_base": "0x7FF72F0F0000",
-      "type": "IMAGE",
-      "protect": "PAGE_WRITECOPY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FF72F104000",
-      "size": 196608,
-      "alloc_base": "0x7FF72F0F0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDDB2F0000",
-      "size": 4096,
-      "alloc_base": "0x7FFDDB2F0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDDB2F1000",
-      "size": 1593344,
-      "alloc_base": "0x7FFDDB2F0000",
-      "type": "IMAGE",
-      "protect": "PAGE_EXECUTE_READ",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDDB476000",
-      "size": 16384,
-      "alloc_base": "0x7FFDDB2F0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDDB47A000",
-      "size": 4096,
-      "alloc_base": "0x7FFDDB2F0000",
-      "type": "IMAGE",
-      "protect": "PAGE_WRITECOPY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDDB47B000",
-      "size": 585728,
-      "alloc_base": "0x7FFDDB2F0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDDB50A000",
-      "size": 4096,
-      "alloc_base": "0x7FFDDB2F0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDDB50B000",
-      "size": 458752,
-      "alloc_base": "0x7FFDDB2F0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDDB57B000",
-      "size": 4096,
-      "alloc_base": "0x7FFDDB2F0000",
-      "type": "IMAGE",
-      "protect": "PAGE_WRITECOPY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDDB57C000",
-      "size": 12288,
-      "alloc_base": "0x7FFDDB2F0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDE9060000",
-      "size": 4096,
-      "alloc_base": "0x7FFDE9060000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDE9061000",
-      "size": 40960,
-      "alloc_base": "0x7FFDE9060000",
-      "type": "IMAGE",
-      "protect": "PAGE_EXECUTE_READ",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDE906B000",
-      "size": 4096,
-      "alloc_base": "0x7FFDE9060000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDE906C000",
-      "size": 12288,
-      "alloc_base": "0x7FFDE9060000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDE906F000",
-      "size": 4096,
-      "alloc_base": "0x7FFDE9060000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDE9070000",
-      "size": 12288,
-      "alloc_base": "0x7FFDE9060000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDE9073000",
-      "size": 4096,
-      "alloc_base": "0x7FFDE9060000",
-      "type": "IMAGE",
-      "protect": "PAGE_WRITECOPY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDE9074000",
-      "size": 8192,
-      "alloc_base": "0x7FFDE9060000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDE9080000",
-      "size": 4096,
-      "alloc_base": "0x7FFDE9080000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDE9081000",
-      "size": 126976,
-      "alloc_base": "0x7FFDE9080000",
-      "type": "IMAGE",
-      "protect": "PAGE_EXECUTE_READ",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDE90A0000",
-      "size": 4096,
-      "alloc_base": "0x7FFDE9080000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDE90A1000",
-      "size": 20480,
-      "alloc_base": "0x7FFDE9080000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDE90A6000",
-      "size": 4096,
-      "alloc_base": "0x7FFDE9080000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDE90A7000",
-      "size": 8192,
-      "alloc_base": "0x7FFDE9080000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDE90A9000",
-      "size": 4096,
-      "alloc_base": "0x7FFDE9080000",
-      "type": "IMAGE",
-      "protect": "PAGE_WRITECOPY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFDE90AA000",
-      "size": 4096,
-      "alloc_base": "0x7FFDE9080000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE06D40000",
-      "size": 4096,
-      "alloc_base": "0x7FFE06D40000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE06D41000",
-      "size": 12288,
-      "alloc_base": "0x7FFE06D40000",
-      "type": "IMAGE",
-      "protect": "PAGE_EXECUTE_READ",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE06D44000",
-      "size": 12288,
-      "alloc_base": "0x7FFE06D40000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE06D47000",
-      "size": 4096,
-      "alloc_base": "0x7FFE06D40000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE06D48000",
-      "size": 16384,
-      "alloc_base": "0x7FFE06D40000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE07680000",
-      "size": 4096,
-      "alloc_base": "0x7FFE07680000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE07681000",
-      "size": 1249280,
-      "alloc_base": "0x7FFE07680000",
-      "type": "IMAGE",
-      "protect": "PAGE_EXECUTE_READ",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE077B2000",
-      "size": 1585152,
-      "alloc_base": "0x7FFE07680000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE07935000",
-      "size": 20480,
-      "alloc_base": "0x7FFE07680000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE0793A000",
-      "size": 245760,
-      "alloc_base": "0x7FFE07680000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE07980000",
-      "size": 4096,
-      "alloc_base": "0x7FFE07980000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE07981000",
-      "size": 106496,
-      "alloc_base": "0x7FFE07980000",
-      "type": "IMAGE",
-      "protect": "PAGE_EXECUTE_READ",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE0799B000",
-      "size": 24576,
-      "alloc_base": "0x7FFE07980000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE079A1000",
-      "size": 4096,
-      "alloc_base": "0x7FFE07980000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE079A2000",
-      "size": 20480,
-      "alloc_base": "0x7FFE07980000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE079B0000",
-      "size": 4096,
-      "alloc_base": "0x7FFE079B0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE079B1000",
-      "size": 737280,
-      "alloc_base": "0x7FFE079B0000",
-      "type": "IMAGE",
-      "protect": "PAGE_EXECUTE_READ",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE07A65000",
-      "size": 237568,
-      "alloc_base": "0x7FFE079B0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE07A9F000",
-      "size": 12288,
-      "alloc_base": "0x7FFE079B0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE07AA2000",
-      "size": 57344,
-      "alloc_base": "0x7FFE079B0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE07D80000",
-      "size": 4096,
-      "alloc_base": "0x7FFE07D80000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE07D81000",
-      "size": 409600,
-      "alloc_base": "0x7FFE07D80000",
-      "type": "IMAGE",
-      "protect": "PAGE_EXECUTE_READ",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE07DE5000",
-      "size": 90112,
-      "alloc_base": "0x7FFE07D80000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE07DFB000",
-      "size": 4096,
-      "alloc_base": "0x7FFE07D80000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE07DFC000",
-      "size": 24576,
-      "alloc_base": "0x7FFE07D80000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE08970000",
-      "size": 4096,
-      "alloc_base": "0x7FFE08970000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE08971000",
-      "size": 421888,
-      "alloc_base": "0x7FFE08970000",
-      "type": "IMAGE",
-      "protect": "PAGE_EXECUTE_READ",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE089D8000",
-      "size": 167936,
-      "alloc_base": "0x7FFE08970000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE08A01000",
-      "size": 4096,
-      "alloc_base": "0x7FFE08970000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE08A02000",
-      "size": 4096,
-      "alloc_base": "0x7FFE08970000",
-      "type": "IMAGE",
-      "protect": "PAGE_WRITECOPY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE08A03000",
-      "size": 8192,
-      "alloc_base": "0x7FFE08970000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE08A05000",
-      "size": 40960,
-      "alloc_base": "0x7FFE08970000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09780000",
-      "size": 4096,
-      "alloc_base": "0x7FFE09780000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09781000",
-      "size": 901120,
-      "alloc_base": "0x7FFE09780000",
-      "type": "IMAGE",
-      "protect": "PAGE_EXECUTE_READ",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE0985D000",
-      "size": 176128,
-      "alloc_base": "0x7FFE09780000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09888000",
-      "size": 8192,
-      "alloc_base": "0x7FFE09780000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE0988A000",
-      "size": 90112,
-      "alloc_base": "0x7FFE09780000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09A20000",
-      "size": 4096,
-      "alloc_base": "0x7FFE09A20000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09A21000",
-      "size": 528384,
-      "alloc_base": "0x7FFE09A20000",
-      "type": "IMAGE",
-      "protect": "PAGE_EXECUTE_READ",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09AA2000",
-      "size": 217088,
-      "alloc_base": "0x7FFE09A20000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09AD7000",
-      "size": 8192,
-      "alloc_base": "0x7FFE09A20000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09AD9000",
-      "size": 36864,
-      "alloc_base": "0x7FFE09A20000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09C50000",
-      "size": 4096,
-      "alloc_base": "0x7FFE09C50000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09C51000",
-      "size": 434176,
-      "alloc_base": "0x7FFE09C50000",
-      "type": "IMAGE",
-      "protect": "PAGE_EXECUTE_READ",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09CBB000",
-      "size": 229376,
-      "alloc_base": "0x7FFE09C50000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09CF3000",
-      "size": 4096,
-      "alloc_base": "0x7FFE09C50000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09CF4000",
-      "size": 4096,
-      "alloc_base": "0x7FFE09C50000",
-      "type": "IMAGE",
-      "protect": "PAGE_WRITECOPY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09CF5000",
-      "size": 8192,
-      "alloc_base": "0x7FFE09C50000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09CF7000",
-      "size": 4096,
-      "alloc_base": "0x7FFE09C50000",
-      "type": "IMAGE",
-      "protect": "PAGE_WRITECOPY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09CF8000",
-      "size": 36864,
-      "alloc_base": "0x7FFE09C50000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09D10000",
-      "size": 4096,
-      "alloc_base": "0x7FFE09D10000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09D11000",
-      "size": 479232,
-      "alloc_base": "0x7FFE09D10000",
-      "type": "IMAGE",
-      "protect": "PAGE_EXECUTE_READ",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09D86000",
-      "size": 102400,
-      "alloc_base": "0x7FFE09D10000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09D9F000",
-      "size": 8192,
-      "alloc_base": "0x7FFE09D10000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09DA1000",
-      "size": 12288,
-      "alloc_base": "0x7FFE09D10000",
-      "type": "IMAGE",
-      "protect": "PAGE_WRITECOPY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09DA4000",
-      "size": 8192,
-      "alloc_base": "0x7FFE09D10000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09DA6000",
-      "size": 4096,
-      "alloc_base": "0x7FFE09D10000",
-      "type": "IMAGE",
-      "protect": "PAGE_WRITECOPY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09DA7000",
+      "base": "0x223DC7D0000",
       "size": 28672,
-      "alloc_base": "0x7FFE09D10000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "alloc_base": "0x223DC7D0000",
+      "type": "PRIVATE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_READWRITE",
       "severity_score": 0,
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x7FFE09DF0000",
+      "base": "0x7FF4084E0000",
+      "size": 20480,
+      "alloc_base": "0x7FF4084E0000",
+      "type": "MAPPED",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_READONLY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF50A600000",
       "size": 4096,
-      "alloc_base": "0x7FFE09DF0000",
+      "alloc_base": "0x7FF508600000",
+      "type": "PRIVATE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_READWRITE",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF50A610000",
+      "size": 4096,
+      "alloc_base": "0x7FF50A610000",
+      "type": "MAPPED",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_READONLY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF50A620000",
+      "size": 143360,
+      "alloc_base": "0x7FF50A620000",
+      "type": "MAPPED",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_READONLY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF669E50000",
+      "size": 4096,
+      "alloc_base": "0x7FF669E50000",
       "type": "IMAGE",
       "protect": "PAGE_READONLY",
       "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
@@ -2373,12 +1121,13 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x7FFE09DF1000",
-      "size": 1163264,
-      "alloc_base": "0x7FFE09DF0000",
+      "base": "0x7FF669E51000",
+      "size": 872448,
+      "alloc_base": "0x7FF669E50000",
       "type": "IMAGE",
       "protect": "PAGE_EXECUTE_READ",
       "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
@@ -2386,25 +1135,13 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x7FFE09F0D000",
-      "size": 299008,
-      "alloc_base": "0x7FFE09DF0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READONLY",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09F56000",
-      "size": 4096,
-      "alloc_base": "0x7FFE09DF0000",
+      "base": "0x7FF669F26000",
+      "size": 16384,
+      "alloc_base": "0x7FF669E50000",
       "type": "IMAGE",
       "protect": "PAGE_READWRITE",
       "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
@@ -2412,12 +1149,55 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x7FFE09F57000",
+      "base": "0x7FF669F2A000",
+      "size": 192512,
+      "alloc_base": "0x7FF669E50000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF669F59000",
+      "size": 4096,
+      "alloc_base": "0x7FF669E50000",
+      "type": "IMAGE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF669F5A000",
       "size": 8192,
-      "alloc_base": "0x7FFE09DF0000",
+      "alloc_base": "0x7FF669E50000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF669F5C000",
+      "size": 4096,
+      "alloc_base": "0x7FF669E50000",
       "type": "IMAGE",
       "protect": "PAGE_WRITECOPY",
       "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
@@ -2425,25 +1205,13 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     },
     {
-      "base": "0x7FFE09F59000",
-      "size": 36864,
-      "alloc_base": "0x7FFE09DF0000",
-      "type": "IMAGE",
-      "protect": "PAGE_READWRITE",
-      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
-      "severity_score": 0,
-      "severity_label": "CLEAN",
-      "flags": [],
-      "reasons": [
-      ]
-    },
-    {
-      "base": "0x7FFE09F62000",
-      "size": 548864,
-      "alloc_base": "0x7FFE09DF0000",
+      "base": "0x7FF669F5D000",
+      "size": 270336,
+      "alloc_base": "0x7FF669E50000",
       "type": "IMAGE",
       "protect": "PAGE_READONLY",
       "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
@@ -2451,6 +1219,987 @@
       "severity_label": "CLEAN",
       "flags": [],
       "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D5220000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D5220000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D5221000",
+      "size": 16384,
+      "alloc_base": "0x7FF9D5220000",
+      "type": "IMAGE",
+      "protect": "PAGE_EXECUTE_READ",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D5225000",
+      "size": 32768,
+      "alloc_base": "0x7FF9D5220000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D522D000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D5220000",
+      "type": "IMAGE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D522E000",
+      "size": 16384,
+      "alloc_base": "0x7FF9D5220000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D6CC0000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D6CC0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D6CC1000",
+      "size": 12288,
+      "alloc_base": "0x7FF9D6CC0000",
+      "type": "IMAGE",
+      "protect": "PAGE_EXECUTE_READ",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D6CC4000",
+      "size": 12288,
+      "alloc_base": "0x7FF9D6CC0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D6CC7000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D6CC0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D6CC8000",
+      "size": 16384,
+      "alloc_base": "0x7FF9D6CC0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D75C0000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D75C0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D75C1000",
+      "size": 737280,
+      "alloc_base": "0x7FF9D75C0000",
+      "type": "IMAGE",
+      "protect": "PAGE_EXECUTE_READ",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7675000",
+      "size": 237568,
+      "alloc_base": "0x7FF9D75C0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D76AF000",
+      "size": 12288,
+      "alloc_base": "0x7FF9D75C0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D76B2000",
+      "size": 57344,
+      "alloc_base": "0x7FF9D75C0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D76C0000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D76C0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D76C1000",
+      "size": 106496,
+      "alloc_base": "0x7FF9D76C0000",
+      "type": "IMAGE",
+      "protect": "PAGE_EXECUTE_READ",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D76DB000",
+      "size": 24576,
+      "alloc_base": "0x7FF9D76C0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D76E1000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D76C0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D76E2000",
+      "size": 20480,
+      "alloc_base": "0x7FF9D76C0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D77E0000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D77E0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D77E1000",
+      "size": 409600,
+      "alloc_base": "0x7FF9D77E0000",
+      "type": "IMAGE",
+      "protect": "PAGE_EXECUTE_READ",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7845000",
+      "size": 90112,
+      "alloc_base": "0x7FF9D77E0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D785B000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D77E0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D785C000",
+      "size": 24576,
+      "alloc_base": "0x7FF9D77E0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7870000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D7870000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7871000",
+      "size": 1249280,
+      "alloc_base": "0x7FF9D7870000",
+      "type": "IMAGE",
+      "protect": "PAGE_EXECUTE_READ",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D79A2000",
+      "size": 1585152,
+      "alloc_base": "0x7FF9D7870000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7B25000",
+      "size": 20480,
+      "alloc_base": "0x7FF9D7870000",
+      "type": "IMAGE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7B2A000",
+      "size": 245760,
+      "alloc_base": "0x7FF9D7870000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7CD0000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D7CD0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7CD1000",
+      "size": 421888,
+      "alloc_base": "0x7FF9D7CD0000",
+      "type": "IMAGE",
+      "protect": "PAGE_EXECUTE_READ",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7D38000",
+      "size": 167936,
+      "alloc_base": "0x7FF9D7CD0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7D61000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D7CD0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7D62000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D7CD0000",
+      "type": "IMAGE",
+      "protect": "PAGE_WRITECOPY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7D63000",
+      "size": 8192,
+      "alloc_base": "0x7FF9D7CD0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7D65000",
+      "size": 40960,
+      "alloc_base": "0x7FF9D7CD0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7DD0000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D7DD0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7DD1000",
+      "size": 479232,
+      "alloc_base": "0x7FF9D7DD0000",
+      "type": "IMAGE",
+      "protect": "PAGE_EXECUTE_READ",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7E46000",
+      "size": 102400,
+      "alloc_base": "0x7FF9D7DD0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7E5F000",
+      "size": 8192,
+      "alloc_base": "0x7FF9D7DD0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7E61000",
+      "size": 12288,
+      "alloc_base": "0x7FF9D7DD0000",
+      "type": "IMAGE",
+      "protect": "PAGE_WRITECOPY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7E64000",
+      "size": 8192,
+      "alloc_base": "0x7FF9D7DD0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7E66000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D7DD0000",
+      "type": "IMAGE",
+      "protect": "PAGE_WRITECOPY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D7E67000",
+      "size": 28672,
+      "alloc_base": "0x7FF9D7DD0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D8070000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D8070000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D8071000",
+      "size": 901120,
+      "alloc_base": "0x7FF9D8070000",
+      "type": "IMAGE",
+      "protect": "PAGE_EXECUTE_READ",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D814D000",
+      "size": 176128,
+      "alloc_base": "0x7FF9D8070000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D8178000",
+      "size": 8192,
+      "alloc_base": "0x7FF9D8070000",
+      "type": "IMAGE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D817A000",
+      "size": 90112,
+      "alloc_base": "0x7FF9D8070000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D94B0000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D94B0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D94B1000",
+      "size": 434176,
+      "alloc_base": "0x7FF9D94B0000",
+      "type": "IMAGE",
+      "protect": "PAGE_EXECUTE_READ",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D951B000",
+      "size": 229376,
+      "alloc_base": "0x7FF9D94B0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D9553000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D94B0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D9554000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D94B0000",
+      "type": "IMAGE",
+      "protect": "PAGE_WRITECOPY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D9555000",
+      "size": 8192,
+      "alloc_base": "0x7FF9D94B0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D9557000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D94B0000",
+      "type": "IMAGE",
+      "protect": "PAGE_WRITECOPY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D9558000",
+      "size": 36864,
+      "alloc_base": "0x7FF9D94B0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D9B10000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D9B10000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D9B11000",
+      "size": 528384,
+      "alloc_base": "0x7FF9D9B10000",
+      "type": "IMAGE",
+      "protect": "PAGE_EXECUTE_READ",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D9B92000",
+      "size": 217088,
+      "alloc_base": "0x7FF9D9B10000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D9BC7000",
+      "size": 8192,
+      "alloc_base": "0x7FF9D9B10000",
+      "type": "IMAGE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D9BC9000",
+      "size": 36864,
+      "alloc_base": "0x7FF9D9B10000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D9CB0000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D9CB0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D9CB1000",
+      "size": 1163264,
+      "alloc_base": "0x7FF9D9CB0000",
+      "type": "IMAGE",
+      "protect": "PAGE_EXECUTE_READ",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D9DCD000",
+      "size": 299008,
+      "alloc_base": "0x7FF9D9CB0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D9E16000",
+      "size": 4096,
+      "alloc_base": "0x7FF9D9CB0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D9E17000",
+      "size": 8192,
+      "alloc_base": "0x7FF9D9CB0000",
+      "type": "IMAGE",
+      "protect": "PAGE_WRITECOPY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D9E19000",
+      "size": 36864,
+      "alloc_base": "0x7FF9D9CB0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READWRITE",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
+      ]
+    },
+    {
+      "base": "0x7FF9D9E22000",
+      "size": 548864,
+      "alloc_base": "0x7FF9D9CB0000",
+      "type": "IMAGE",
+      "protect": "PAGE_READONLY",
+      "alloc_protect": "PAGE_EXECUTE_WRITECOPY",
+      "severity_score": 0,
+      "severity_label": "CLEAN",
+      "flags": [],
+      "reasons": [
+        "No suspicious indicators detected (absence of findings does not guarantee process is clean)."
       ]
     }
   ]

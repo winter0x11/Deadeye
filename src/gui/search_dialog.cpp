@@ -55,7 +55,7 @@ struct SearchDialogData
     std::atomic<bool> abort_requested{false};
     HANDLE hSearchThread = nullptr;
 
-    std::vector<PatternMatchResult> results;
+    std::vector<core::Finding> results;
     SIZE_T progress_scanned = 0;
     SIZE_T progress_total = 0;
     size_t progress_hits = 0;
@@ -87,7 +87,7 @@ static DWORD WINAPI SearchWorkerThreadProc(LPVOID lpParam)
         }
     };
 
-    std::vector<PatternMatchResult> res;
+    std::vector<core::Finding> res;
     if (params->search_snapshot)
     {
         res = search_snapshot_pattern(params->snapshot, params->options, &params->data->abort_requested, progress_cb);
@@ -133,7 +133,7 @@ static void populate_results_listview(SearchDialogData *data)
         std::snprintf(base_buf, sizeof(base_buf), "0x%016llX", static_cast<unsigned long long>(r.region_base));
         ListView_SetItemText(hList, i, 1, base_buf);
 
-        std::string sz_str = fmt_size_short(r.region_size);
+        std::string sz_str = fmt_size_short(r.size);
         ListView_SetItemText(hList, i, 2, const_cast<char*>(sz_str.c_str()));
 
         std::string prot_str = prot_short(r.protect);

@@ -168,5 +168,13 @@ int main()
     test_chunk_boundary_overlap();
 
     std::cout << "[SUCCESS] All Advanced Pattern Search tests passed!" << std::endl;
+#ifdef _WIN32
+    DWORD pids[2];
+    if (GetConsoleProcessList(pids, 2) <= 1)
+    {
+        std::cout << "\nPress Enter to exit..." << std::endl;
+        std::cin.get();
+    }
+#endif
     return 0;
 }

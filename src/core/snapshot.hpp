@@ -14,6 +14,7 @@
 #include <memory>
 
 #include "core/memsource.hpp"
+#include "core/finding.hpp"
 
 namespace core {
 
@@ -166,6 +167,7 @@ struct SnapshotCompareReport
     SIZE_T total_changed_bytes = 0;
 
     std::vector<RegionDiffResult> region_diffs;
+    std::vector<Finding> findings;
 };
 
 // Compares two snapshots at the byte level

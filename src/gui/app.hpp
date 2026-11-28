@@ -196,6 +196,8 @@ void enable_ui_controls(BOOL enable);
 
 void on_export_json();
 void on_open_memory_source();
+void load_memory_source_file(const std::string &filepath);
+void handle_file_drop(const std::string &filepath);
 void on_capture_baseline();
 void on_capture_diff();
 void on_save_diff_session();
@@ -213,6 +215,7 @@ void on_clear_timeline();
 void on_export_diff_json_dialog();
 void on_advanced_pattern_search_dialog();
 void on_pe_integrity_dialog();
+void on_binary_forensics_dialog();
 void evaluate_memory_behavior_heartbeat();
 
 void start_worker_task(WorkerTaskType task_type, bool require_pattern);

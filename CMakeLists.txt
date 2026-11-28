@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 
 project(Deadeye
-    VERSION 1.0.8
+    VERSION 1.1.0
     DESCRIPTION "Defensive Windows Process Memory Triage Scanner & Inspection Tool"
     LANGUAGES CXX RC
 )
@@ -51,7 +51,10 @@ include_directories(
 set(DEADEYE_SOURCES
     src/main.cpp
     src/core/behavior.cpp
+    src/core/finding.cpp
+    src/core/forensics.cpp
     src/core/json_export.cpp
+    src/core/layout.cpp
     src/core/live_source.cpp
     src/core/memsource.cpp
     src/core/pattern.cpp
@@ -64,6 +67,7 @@ set(DEADEYE_SOURCES
     src/gui/app.cpp
     src/gui/attach_dialog.cpp
     src/gui/controls.cpp
+    src/gui/forensics_dialog.cpp
     src/gui/hexview.cpp
     src/gui/menu.cpp
     src/gui/pe_integrity_dialog.cpp
@@ -75,6 +79,7 @@ set(DEADEYE_SOURCES
 )
 
 add_executable(deadeye WIN32 ${DEADEYE_SOURCES})
+set_target_properties(deadeye PROPERTIES OUTPUT_NAME "Deadeye")
 
 # Under MSVC, disable default manifest generation because deadeye.rc embeds deadeye.manifest
 if(MSVC)
@@ -88,6 +93,7 @@ target_link_libraries(deadeye PRIVATE
     gdi32
     user32
     dwmapi
+    shell32
 )
 
 # -----------------------------------------------------------------------------
@@ -117,6 +123,7 @@ add_test(NAME test_timeline COMMAND test_timeline)
 add_executable(test_diff
     tests/test_diff.cpp
     src/core/snapshot.cpp
+    src/core/finding.cpp
     src/core/util.cpp
     src/core/memsource.cpp
     src/core/pattern.cpp
@@ -128,6 +135,7 @@ add_test(NAME test_diff COMMAND test_diff)
 add_executable(test_pattern
     tests/test_pattern.cpp
     src/core/pattern.cpp
+    src/core/finding.cpp
     src/core/util.cpp
     src/core/memsource.cpp
     src/core/snapshot.cpp
@@ -150,6 +158,7 @@ add_test(NAME test_pe_integrity COMMAND test_pe_integrity)
 add_executable(test_reliability
     tests/test_reliability.cpp
     src/core/snapshot.cpp
+    src/core/finding.cpp
     src/core/triage.cpp
     src/core/behavior.cpp
     src/core/pe_integrity.cpp
@@ -161,3 +170,46 @@ add_executable(test_reliability
 )
 target_link_libraries(test_reliability PRIVATE advapi32 user32)
 add_test(NAME test_reliability COMMAND test_reliability)
+
+# 6. Binary Modification Forensics Unit Tests
+add_executable(test_forensics
+    tests/test_forensics.cpp
+    src/core/forensics.cpp
+    src/core/finding.cpp
+    src/core/pe_integrity.cpp
+    src/core/live_source.cpp
+    src/core/util.cpp
+    src/core/timeline.cpp
+    src/core/pe_source.cpp
+    src/core/memsource.cpp
+    src/core/pattern.cpp
+)
+target_link_libraries(test_forensics PRIVATE advapi32 user32)
+add_test(NAME test_forensics COMMAND test_forensics)
+
+# 7. Layout & Finding Unit Tests
+add_executable(test_layout
+    tests/test_layout.cpp
+    src/core/layout.cpp
+    src/core/finding.cpp
+    src/core/pattern.cpp
+    src/core/snapshot.cpp
+    src/core/memsource.cpp
+    src/core/util.cpp
+)
+target_link_libraries(test_layout PRIVATE advapi32 user32)
+add_test(NAME test_layout COMMAND test_layout)
+
+# 6. Golden Triage Export Test Helper
+add_executable(test_golden_export
+    tests/test_golden_export.cpp
+    src/core/util.cpp
+    src/core/finding.cpp
+    src/core/memsource.cpp
+    src/core/live_source.cpp
+    src/core/triage.cpp
+    src/core/json_export.cpp
+    src/core/timeline.cpp
+    src/core/pattern.cpp
+)
+target_link_libraries(test_golden_export PRIVATE advapi32 user32)

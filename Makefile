@@ -10,14 +10,17 @@ LDFLAGS ?= -static -static-libgcc -static-libstdc++
 INCLUDES = -Isrc -Isrc/resources
 
 # Win32 Libraries
-LIBS_DEADEYE = -ladvapi32 -lcomctl32 -lcomdlg32 -lgdi32 -luser32 -ldwmapi
+LIBS_DEADEYE = -ladvapi32 -lcomctl32 -lcomdlg32 -lgdi32 -luser32 -lshell32 -ldwmapi
 LIBS_BASE = -ladvapi32 -luser32
 
 BUILD_DIR = build
 BIN_DIR = $(BUILD_DIR)/bin
 
 SRC_CORE = src/core/behavior.cpp \
+           src/core/finding.cpp \
+           src/core/forensics.cpp \
            src/core/json_export.cpp \
+           src/core/layout.cpp \
            src/core/live_source.cpp \
            src/core/memsource.cpp \
            src/core/pattern.cpp \
@@ -31,6 +34,7 @@ SRC_CORE = src/core/behavior.cpp \
 SRC_GUI = src/gui/app.cpp \
           src/gui/attach_dialog.cpp \
           src/gui/controls.cpp \
+          src/gui/forensics_dialog.cpp \
           src/gui/hexview.cpp \
           src/gui/menu.cpp \
           src/gui/pe_integrity_dialog.cpp \
@@ -43,13 +47,16 @@ SRC_DEADEYE = src/main.cpp $(SRC_CORE) $(SRC_GUI)
 RC_DEADEYE = src/resources/deadeye.rc
 RES_OBJ = $(BUILD_DIR)/deadeye_res.o
 
-TARGET_DEADEYE = $(BIN_DIR)/deadeye.exe
+TARGET_DEADEYE = $(BIN_DIR)/Deadeye.exe
 TARGET_TEST_TARGET = $(BIN_DIR)/test_target.exe
 TARGET_TEST_TIMELINE = $(BIN_DIR)/test_timeline.exe
 TARGET_TEST_DIFF = $(BIN_DIR)/test_diff.exe
 TARGET_TEST_PATTERN = $(BIN_DIR)/test_pattern.exe
 TARGET_TEST_PE_INTEGRITY = $(BIN_DIR)/test_pe_integrity.exe
 TARGET_TEST_RELIABILITY = $(BIN_DIR)/test_reliability.exe
+TARGET_TEST_FORENSICS = $(BIN_DIR)/test_forensics.exe
+TARGET_TEST_LAYOUT = $(BIN_DIR)/test_layout.exe
+TARGET_TEST_GOLDEN = $(BIN_DIR)/test_golden_export.exe
 
 # Platform directory management
 ifeq ($(OS),Windows_NT)
@@ -77,21 +84,30 @@ $(TARGET_DEADEYE): $(SRC_DEADEYE) $(RES_OBJ) | dirs
 $(TARGET_TEST_TARGET): tests/test_target.cpp | dirs
 	$(CXX) $(CXXFLAGS) $(INCLUDES) tests/test_target.cpp -o $@ $(LDFLAGS) $(LIBS_BASE)
 
-tests: dirs $(TARGET_TEST_TIMELINE) $(TARGET_TEST_DIFF) $(TARGET_TEST_PATTERN) $(TARGET_TEST_PE_INTEGRITY) $(TARGET_TEST_RELIABILITY)
+tests: dirs $(TARGET_TEST_TIMELINE) $(TARGET_TEST_DIFF) $(TARGET_TEST_PATTERN) $(TARGET_TEST_PE_INTEGRITY) $(TARGET_TEST_RELIABILITY) $(TARGET_TEST_FORENSICS) $(TARGET_TEST_LAYOUT)
 
 $(TARGET_TEST_TIMELINE): tests/test_timeline.cpp src/core/timeline.cpp src/core/util.cpp | dirs
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@ $(LDFLAGS) $(LIBS_BASE)
 
-$(TARGET_TEST_DIFF): tests/test_diff.cpp src/core/snapshot.cpp src/core/util.cpp src/core/memsource.cpp src/core/pattern.cpp | dirs
+$(TARGET_TEST_DIFF): tests/test_diff.cpp src/core/snapshot.cpp src/core/finding.cpp src/core/util.cpp src/core/memsource.cpp src/core/pattern.cpp | dirs
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@ $(LDFLAGS) $(LIBS_BASE)
 
-$(TARGET_TEST_PATTERN): tests/test_pattern.cpp src/core/pattern.cpp src/core/util.cpp src/core/memsource.cpp src/core/snapshot.cpp | dirs
+$(TARGET_TEST_PATTERN): tests/test_pattern.cpp src/core/pattern.cpp src/core/finding.cpp src/core/util.cpp src/core/memsource.cpp src/core/snapshot.cpp | dirs
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@ $(LDFLAGS) $(LIBS_BASE)
 
 $(TARGET_TEST_PE_INTEGRITY): tests/test_pe_integrity.cpp src/core/pe_integrity.cpp src/core/live_source.cpp src/core/util.cpp src/core/timeline.cpp | dirs
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@ $(LDFLAGS) $(LIBS_BASE)
 
-$(TARGET_TEST_RELIABILITY): tests/test_reliability.cpp src/core/snapshot.cpp src/core/triage.cpp src/core/behavior.cpp src/core/pe_integrity.cpp src/core/live_source.cpp src/core/util.cpp src/core/timeline.cpp src/core/memsource.cpp src/core/pattern.cpp | dirs
+$(TARGET_TEST_RELIABILITY): tests/test_reliability.cpp src/core/snapshot.cpp src/core/finding.cpp src/core/triage.cpp src/core/behavior.cpp src/core/pe_integrity.cpp src/core/live_source.cpp src/core/util.cpp src/core/timeline.cpp src/core/memsource.cpp src/core/pattern.cpp | dirs
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@ $(LDFLAGS) $(LIBS_BASE)
+
+$(TARGET_TEST_FORENSICS): tests/test_forensics.cpp src/core/forensics.cpp src/core/finding.cpp src/core/pe_integrity.cpp src/core/live_source.cpp src/core/util.cpp src/core/timeline.cpp src/core/pe_source.cpp src/core/memsource.cpp src/core/pattern.cpp | dirs
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@ $(LDFLAGS) $(LIBS_BASE)
+
+$(TARGET_TEST_LAYOUT): tests/test_layout.cpp src/core/layout.cpp src/core/finding.cpp src/core/pattern.cpp src/core/snapshot.cpp src/core/memsource.cpp src/core/util.cpp | dirs
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@ $(LDFLAGS) $(LIBS_BASE)
+
+$(TARGET_TEST_GOLDEN): tests/test_golden_export.cpp src/core/util.cpp src/core/finding.cpp src/core/memsource.cpp src/core/live_source.cpp src/core/triage.cpp src/core/json_export.cpp src/core/timeline.cpp src/core/pattern.cpp | dirs
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@ $(LDFLAGS) $(LIBS_BASE)
 
 check: tests
@@ -105,6 +121,10 @@ check: tests
 	@$(TARGET_TEST_PE_INTEGRITY)
 	@echo [RUN] Running test_reliability...
 	@$(TARGET_TEST_RELIABILITY)
+	@echo [RUN] Running test_forensics...
+	@$(TARGET_TEST_FORENSICS)
+	@echo [RUN] Running test_layout...
+	@$(TARGET_TEST_LAYOUT)
 	@echo [SUCCESS] All unit tests passed!
 
 clean:

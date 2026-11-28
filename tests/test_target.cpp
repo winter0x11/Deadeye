@@ -296,7 +296,15 @@ void toggle_dynamic_region()
 // 6. Setup High Entropy Executable Region (Mode 5: HIGH_ENTROPY_EXEC)
 void init_high_entropy_exec_region()
 {
-    g_high_ent_exec_buf = static_cast<uint8_t*>(VirtualAlloc(nullptr, HIGH_ENT_EXEC_SIZE, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READ));
+    if (!g_high_ent_exec_buf)
+    {
+        g_high_ent_exec_buf = static_cast<uint8_t*>(VirtualAlloc(nullptr, HIGH_ENT_EXEC_SIZE, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE));
+    }
+    else
+    {
+        DWORD old_prot = 0;
+        VirtualProtect(g_high_ent_exec_buf, HIGH_ENT_EXEC_SIZE, PAGE_READWRITE, &old_prot);
+    }
     if (!g_high_ent_exec_buf) return;
 
     // Fill with high-entropy pseudo-random bytes (Shannon entropy ~7.95)
@@ -306,6 +314,9 @@ void init_high_entropy_exec_region()
         seed = seed * 1664525u + 1013904223u;
         g_high_ent_exec_buf[i] = static_cast<uint8_t>(seed >> 24);
     }
+
+    DWORD old_prot = 0;
+    VirtualProtect(g_high_ent_exec_buf, HIGH_ENT_EXEC_SIZE, PAGE_EXECUTE_READ, &old_prot);
 }
 
 // 7. Setup Sleep-Mask Simulation with Rotating 8-byte XOR Key (Mode 6: SLEEP_MASK_SUSPECT & KEY_ROTATION_SUSPECT)
@@ -469,8 +480,20 @@ void print_banner(DWORD pid)
     std::cout << "======================================================================\n\n";
 }
 
+static BOOL WINAPI console_ctrl_handler(DWORD ctrlType)
+{
+    if (ctrlType == CTRL_C_EVENT || ctrlType == CTRL_CLOSE_EVENT || ctrlType == CTRL_BREAK_EVENT)
+    {
+        g_running.store(false);
+        return TRUE;
+    }
+    return FALSE;
+}
+
 int main(int argc, char *argv[])
 {
+    SetConsoleCtrlHandler(console_ctrl_handler, TRUE);
+
     if (argc > 1 && (std::strcmp(argv[1], "0") == 0 || std::strcmp(argv[1], "noauto") == 0 || std::strcmp(argv[1], "pause") == 0))
     {
         g_auto_pilot.store(false);

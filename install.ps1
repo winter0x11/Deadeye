@@ -29,27 +29,27 @@ if (-not (Test-Path $InstallDir)) {
     New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
 }
 
-$ExePath = Join-Path $InstallDir "deadeye.exe"
+$ExePath = Join-Path $InstallDir "Deadeye.exe"
 
 # 2. Check for current local build first (workspace, extracted archive, or specified path)
 $LocalCandidate = if ($SourceExe -and (Test-Path $SourceExe)) {
     $SourceExe
 } else {
     $candidates = @(
-        (Join-Path (Get-Location) "deadeye.exe"),
-        (Join-Path (Get-Location) "build\bin\deadeye.exe"),
-        (Join-Path (Get-Location) "build\bin\Release\deadeye.exe"),
-        (Join-Path (Get-Location) "build\Release\deadeye.exe"),
-        (Join-Path (Get-Location) "build\deadeye.exe")
+        (Join-Path (Get-Location) "build\Deadeye.exe"),
+        (Join-Path (Get-Location) "Deadeye.exe"),
+        (Join-Path (Get-Location) "build\bin\Deadeye.exe"),
+        (Join-Path (Get-Location) "build\Release\Deadeye.exe"),
+        (Join-Path (Get-Location) "build\bin\Release\Deadeye.exe")
     )
     if ($PSScriptRoot) {
-        $candidates += (Join-Path $PSScriptRoot "deadeye.exe")
-        $candidates += (Join-Path $PSScriptRoot "build\bin\deadeye.exe")
-        $candidates += (Join-Path $PSScriptRoot "build\bin\Release\deadeye.exe")
-        $candidates += (Join-Path $PSScriptRoot "build\Release\deadeye.exe")
-        $candidates += (Join-Path $PSScriptRoot "build\deadeye.exe")
+        $candidates += (Join-Path $PSScriptRoot "build\Deadeye.exe")
+        $candidates += (Join-Path $PSScriptRoot "Deadeye.exe")
+        $candidates += (Join-Path $PSScriptRoot "build\bin\Deadeye.exe")
+        $candidates += (Join-Path $PSScriptRoot "build\Release\Deadeye.exe")
+        $candidates += (Join-Path $PSScriptRoot "build\bin\Release\Deadeye.exe")
     }
-    $candidates | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+    $candidates | Where-Object { $_ -and (Test-Path $_) } | Get-Item | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
 }
 
 if ($LocalCandidate) {
@@ -128,10 +128,16 @@ if ($LocalCandidate) {
     Remove-Item $TempZip -Force -ErrorAction SilentlyContinue
 }
 
-$ExePath = Join-Path $InstallDir "deadeye.exe"
+$ExePath = Join-Path $InstallDir "Deadeye.exe"
 if (-not (Test-Path $ExePath)) {
-    Write-Host "[X] Installation failed: deadeye.exe not found in $InstallDir" -ForegroundColor Red
-    return
+    # Check lowercase fallback
+    $legacyExe = Join-Path $InstallDir "deadeye.exe"
+    if (Test-Path $legacyExe) {
+        Copy-Item -Path $legacyExe -Destination $ExePath -Force
+    } else {
+        Write-Host "[X] Installation failed: Deadeye.exe not found in $InstallDir" -ForegroundColor Red
+        return
+    }
 }
 
 # 6. Add to user PATH if not already present
@@ -142,7 +148,7 @@ if ($UserPath -notlike "*$InstallDir*") {
     $env:Path = "$env:Path;$InstallDir"
 }
 
-# 7. Create Start Menu shortcut
+# 7. Create Start Menu and Desktop shortcuts
 try {
     $WshShell = New-Object -ComObject WScript.Shell
     $StartMenuPath = [Environment]::GetFolderPath("StartMenu")
@@ -154,6 +160,18 @@ try {
     $Shortcut.Description = "Deadeye Windows Process Memory Triage Scanner & Hex Viewer"
     $Shortcut.Save()
     Write-Host "[+] Start Menu shortcut created: Deadeye" -ForegroundColor Green
+
+    $DesktopPath = [Environment]::GetFolderPath("Desktop")
+    if (Test-Path $DesktopPath) {
+        $DesktopShortcutPath = Join-Path $DesktopPath "Deadeye.lnk"
+        $DesktopShortcut = $WshShell.CreateShortcut($DesktopShortcutPath)
+        $DesktopShortcut.TargetPath = $ExePath
+        $DesktopShortcut.WorkingDirectory = $InstallDir
+        $DesktopShortcut.IconLocation = "$ExePath,0"
+        $DesktopShortcut.Description = "Deadeye Windows Process Memory Triage Scanner & Hex Viewer"
+        $DesktopShortcut.Save()
+        Write-Host "[+] Desktop shortcut created: Deadeye" -ForegroundColor Green
+    }
 } catch {
     # Non-fatal if shortcut creation fails
 }

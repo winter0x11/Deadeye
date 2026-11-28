@@ -610,5 +610,13 @@ int main()
     std::cout << "======================================================" << std::endl;
     std::cout << "   ALL RELIABILITY & SECURITY TESTS PASSED!           " << std::endl;
     std::cout << "======================================================" << std::endl;
+#ifdef _WIN32
+    DWORD pids[2];
+    if (GetConsoleProcessList(pids, 2) <= 1)
+    {
+        std::cout << "\nPress Enter to exit..." << std::endl;
+        std::cin.get();
+    }
+#endif
     return 0;
 }
