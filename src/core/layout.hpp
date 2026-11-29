@@ -141,10 +141,4 @@ std::string export_layout_json(
     const LayoutFilterOptions &filters,
     bool pretty = true);
 
-// Resolves process specification (PID or process name) and runs layout triage
-int execute_cli_layout(
-    const std::string &target_spec,
-    const LayoutFilterOptions &filters,
-    bool json_output);
-
 } // namespace core
