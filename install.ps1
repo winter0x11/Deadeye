@@ -31,47 +31,50 @@ if (-not (Test-Path $InstallDir)) {
 
 $ExePath = Join-Path $InstallDir "Deadeye.exe"
 
-# 2. Check for current local build first (workspace, extracted archive, or specified path)
-$LocalCandidate = if ($SourceExe -and (Test-Path $SourceExe)) {
-    $SourceExe
-} else {
-    $candidates = @(
-        (Join-Path (Get-Location) "build\Deadeye.exe"),
-        (Join-Path (Get-Location) "Deadeye.exe"),
-        (Join-Path (Get-Location) "build\bin\Deadeye.exe"),
-        (Join-Path (Get-Location) "build\Release\Deadeye.exe"),
-        (Join-Path (Get-Location) "build\bin\Release\Deadeye.exe")
-    )
-    if ($PSScriptRoot) {
-        $candidates += (Join-Path $PSScriptRoot "build\Deadeye.exe")
-        $candidates += (Join-Path $PSScriptRoot "Deadeye.exe")
-        $candidates += (Join-Path $PSScriptRoot "build\bin\Deadeye.exe")
-        $candidates += (Join-Path $PSScriptRoot "build\Release\Deadeye.exe")
-        $candidates += (Join-Path $PSScriptRoot "build\bin\Release\Deadeye.exe")
-    }
-    $candidates | Where-Object { $_ -and (Test-Path $_) } | Get-Item | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
+# --- Helper: parse a version string like "1.1.0" or "v1.1.0" into a [System.Version] ---
+function Parse-SemVer([string]$raw) {
+    $clean = $raw -replace '^v', '' -replace '[^0-9.]', ''
+    try { return [System.Version]$clean } catch { return $null }
 }
 
-if ($LocalCandidate) {
-    Write-Host "[+] Installing from current local build: $LocalCandidate" -ForegroundColor Green
-    Copy-Item -Path $LocalCandidate -Destination $ExePath -Force
-} else {
-    $RepoOwner = "Winter0x11"
-    $RepoName  = "Deadeye"
-    $ApiUrl    = "https://api.github.com/repos/$RepoOwner/$RepoName/releases/latest"
+$RepoOwner = "Winter0x11"
+$RepoName  = "Deadeye"
 
-    # Ensure TLS 1.2+ is active
-    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+# Ensure TLS 1.2+ is active
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-    $DownloadUrl = $null
+# 2. Detect currently installed version (if any)
+$InstalledVersion = $null
+if (Test-Path $ExePath) {
+    try {
+        $vi = (Get-Item $ExePath).VersionInfo
+        $verStr = if ($vi.ProductVersion) { $vi.ProductVersion } else { $vi.FileVersion }
+        $InstalledVersion = Parse-SemVer $verStr
+        if ($InstalledVersion) {
+            Write-Host "[*] Installed version: $InstalledVersion" -ForegroundColor Cyan
+        }
+    } catch {}
+}
+
+# 3. If -SourceExe was explicitly provided, use it unconditionally (developer override)
+if ($SourceExe -and (Test-Path $SourceExe)) {
+    Write-Host "[+] Installing from specified source: $SourceExe" -ForegroundColor Green
+    Copy-Item -Path $SourceExe -Destination $ExePath -Force
+}
+else {
+    # 4. Query GitHub for the latest release
+    $DownloadUrl   = $null
+    $LatestTag     = $null
+    $LatestVersion = $null
 
     if ($Version) {
+        # User pinned a specific version
         $tagToUse = if ($Version.StartsWith("v")) { $Version } else { "v$Version" }
         $DownloadUrl = "https://github.com/$RepoOwner/$RepoName/releases/download/$tagToUse/Deadeye-$tagToUse-windows-x64.zip"
+        $LatestVersion = Parse-SemVer $tagToUse
         Write-Host "[*] Targeting specified release version: $tagToUse" -ForegroundColor Yellow
     } else {
-        # Query GitHub for latest release asset
-        Write-Host "[*] Resolving latest Deadeye release..." -ForegroundColor Yellow
+        Write-Host "[*] Checking GitHub for latest Deadeye release..." -ForegroundColor Yellow
 
         try {
             $Releases = Invoke-RestMethod -Uri "https://api.github.com/repos/$RepoOwner/$RepoName/releases" -UseBasicParsing -TimeoutSec 15
@@ -80,7 +83,9 @@ if ($LocalCandidate) {
                     $ZipAsset = $rel.assets | Where-Object { $_.name -like "*windows-x64*.zip" } | Select-Object -First 1
                     if ($ZipAsset) {
                         $DownloadUrl = $ZipAsset.browser_download_url
-                        Write-Host "[+] Found release $($rel.tag_name): $($ZipAsset.name)" -ForegroundColor Green
+                        $LatestTag = $rel.tag_name
+                        $LatestVersion = Parse-SemVer $LatestTag
+                        Write-Host "[+] Latest release: $LatestTag ($($ZipAsset.name))" -ForegroundColor Green
                         break
                     }
                 }
@@ -90,7 +95,7 @@ if ($LocalCandidate) {
         }
 
         if (-not $DownloadUrl) {
-            # Fallback to /releases/latest redirect header (rate-limit safe)
+            # Fallback: /releases/latest redirect header (rate-limit safe)
             try {
                 $Req = [System.Net.HttpWebRequest]::Create("https://github.com/$RepoOwner/$RepoName/releases/latest")
                 $Req.AllowAutoRedirect = $false
@@ -99,33 +104,79 @@ if ($LocalCandidate) {
                 $Resp.Close()
                 if ($Location -match "/tag/(v[0-9\.]+)") {
                     $LatestTag = $Matches[1]
+                    $LatestVersion = Parse-SemVer $LatestTag
                     $DownloadUrl = "https://github.com/$RepoOwner/$RepoName/releases/download/$LatestTag/Deadeye-$LatestTag-windows-x64.zip"
                     Write-Host "[+] Resolved latest release via redirect: $LatestTag" -ForegroundColor Green
                 }
             } catch {
-                throw "Could not resolve the latest Deadeye release. Check your internet connection and try again."
+                Write-Host "[!] Could not resolve latest release via redirect: $_" -ForegroundColor DarkGray
             }
         }
     }
 
-    $TempZip = Join-Path $env:TEMP "Deadeye-Setup.zip"
-    if (Test-Path $TempZip) {
-        Remove-Item $TempZip -Force -ErrorAction SilentlyContinue
+    # 5. Decide: download from GitHub, fall back to local build, or skip (already up-to-date)
+    $NeedDownload = $false
+
+    if ($DownloadUrl) {
+        if ($InstalledVersion -and $LatestVersion -and ($InstalledVersion -ge $LatestVersion)) {
+            Write-Host "[=] Deadeye is already up-to-date (installed $InstalledVersion >= latest $LatestVersion)" -ForegroundColor Green
+        } else {
+            if ($InstalledVersion -and $LatestVersion) {
+                Write-Host "[*] Update available: $InstalledVersion -> $LatestVersion" -ForegroundColor Yellow
+            }
+            $NeedDownload = $true
+        }
+    } else {
+        Write-Host "[!] GitHub unreachable - falling back to local build..." -ForegroundColor DarkGray
     }
 
-    # Download archive
-    Write-Host "[*] Downloading Deadeye binary..." -ForegroundColor Yellow
-    try {
-        Invoke-WebRequest -Uri $DownloadUrl -OutFile $TempZip -UseBasicParsing
-    } catch {
-        Write-Host "[X] Download failed from $($DownloadUrl): $_" -ForegroundColor Red
-        return
+    if ($NeedDownload) {
+        $TempZip = Join-Path $env:TEMP "Deadeye-Setup.zip"
+        if (Test-Path $TempZip) {
+            Remove-Item $TempZip -Force -ErrorAction SilentlyContinue
+        }
+
+        Write-Host "[*] Downloading Deadeye $LatestTag..." -ForegroundColor Yellow
+        try {
+            Invoke-WebRequest -Uri $DownloadUrl -OutFile $TempZip -UseBasicParsing
+        } catch {
+            Write-Host "[X] Download failed from $($DownloadUrl): $_" -ForegroundColor Red
+            Write-Host "[!] Falling back to local build..." -ForegroundColor DarkGray
+            $NeedDownload = $false
+        }
+
+        if ($NeedDownload) {
+            Write-Host "[*] Extracting binaries to $InstallDir..." -ForegroundColor Yellow
+            Expand-Archive -Path $TempZip -DestinationPath $InstallDir -Force
+            Remove-Item $TempZip -Force -ErrorAction SilentlyContinue
+        }
     }
 
-    # Extract files
-    Write-Host "[*] Extracting binaries to $InstallDir..." -ForegroundColor Yellow
-    Expand-Archive -Path $TempZip -DestinationPath $InstallDir -Force
-    Remove-Item $TempZip -Force -ErrorAction SilentlyContinue
+    # 6. Fallback to local build only if GitHub download was skipped/failed AND nothing is installed
+    if (-not $NeedDownload -and -not (Test-Path $ExePath)) {
+        $candidates = @(
+            (Join-Path (Get-Location) "build\Deadeye.exe"),
+            (Join-Path (Get-Location) "Deadeye.exe"),
+            (Join-Path (Get-Location) "build\bin\Deadeye.exe"),
+            (Join-Path (Get-Location) "build\Release\Deadeye.exe"),
+            (Join-Path (Get-Location) "build\bin\Release\Deadeye.exe")
+        )
+        if ($PSScriptRoot) {
+            $candidates += (Join-Path $PSScriptRoot "build\Deadeye.exe")
+            $candidates += (Join-Path $PSScriptRoot "Deadeye.exe")
+            $candidates += (Join-Path $PSScriptRoot "build\bin\Deadeye.exe")
+            $candidates += (Join-Path $PSScriptRoot "build\Release\Deadeye.exe")
+            $candidates += (Join-Path $PSScriptRoot "build\bin\Release\Deadeye.exe")
+        }
+        $LocalCandidate = $candidates | Where-Object { $_ -and (Test-Path $_) } | Get-Item | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
+        if ($LocalCandidate) {
+            Write-Host "[+] Installing from local build: $LocalCandidate" -ForegroundColor Green
+            Copy-Item -Path $LocalCandidate -Destination $ExePath -Force
+        } else {
+            Write-Host "[X] No release found and no local build available." -ForegroundColor Red
+            return
+        }
+    }
 }
 
 $ExePath = Join-Path $InstallDir "Deadeye.exe"
